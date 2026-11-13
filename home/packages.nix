@@ -5,6 +5,7 @@
 {
   home.packages = with pkgs; [
     asdf-vm # toolchain management
+    bacon # Rust code checker
     bat # better than cat
     bitwarden-cli
     carapace # command line completion
@@ -65,7 +66,7 @@
     bitwarden-desktop
     discord
     firefox
-    ghostty # terminal emulator (macOS users run the native app)
+    ghostty # terminal emulator
     grim # Wayland image grabber
     obsidian # note taking software
     pavucontrol # volume control for pulse audio
@@ -76,6 +77,7 @@
   ] ++ lib.optionals (pkgs.stdenv.isDarwin) [
     bitwarden-desktop
     firefox
+    ghostty-bin # terminal emulator (prebuilt .app; `ghostty` is Linux-only)
     obsidian # note taking software
   ];
 }
