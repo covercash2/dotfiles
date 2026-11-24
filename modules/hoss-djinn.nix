@@ -1,7 +1,7 @@
 # djinn language model server, running on the gpu.
 # options: https://github.com/covercash2/djinn#nixos
 
-{ ... }:
+{ config, djinn, pkgs, ... }:
 
 {
   services.djinn = {
@@ -12,4 +12,12 @@
     port = 9000;
     cuda.enable = true;
   };
+
+  environment.systemPackages = [
+    djinn.packages.${pkgs.stdenv.hostPlatform.system}.djinn-agent
+  ];
+
+  # the agent defaults to port 8080
+  environment.variables.DJINN_AGENT_BASE_URL =
+    "http://localhost:${toString config.services.djinn.port}/v1";
 }
