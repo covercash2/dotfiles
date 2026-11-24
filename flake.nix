@@ -136,6 +136,7 @@
 
         hoss = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
+          specialArgs = { inherit djinn; };
           modules = [
             ./hoss-hardware-configuration.nix
             ./configuration.nix
