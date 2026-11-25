@@ -34,15 +34,20 @@ in
       # header below via hermes's own ${VAR} interpolation (see
       # tools/mcp_tool_config.py upstream) — NOT a Nix-time substitution.
       config.sops.templates."hermes-obsidian-env".path
+      # WIKI_GIT_TOKEN: git credential for the wiki repo.
+      config.sops.templates."hermes-wiki-env".path
     ];
 
     extraPackages = with pkgs; [
       gh
+      git
+      jujutsu
       jq
       python314
       python314Packages.google-auth
       python314Packages.google-auth-oauthlib
       python314Packages.google-api-python-client
+      ripgrep
     ];
 
     settings = {
@@ -56,6 +61,7 @@ in
         # (which is what ollama's /api/show reports)
         context_length = lib.toInt config.services.ollama.environmentVariables.OLLAMA_CONTEXT_LENGTH;
       };
+
 
       providers.ollama = {
         base_url = "http://localhost:11434/v1";

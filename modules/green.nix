@@ -17,90 +17,6 @@
 
   nix.settings.max-jobs = lib.mkForce 1;
 
-  # green's vaultPath/recipeVaultPath/blogVaultPath all point here. Content is
-  # pulled from a private git repo on a timer rather than relying on a live
-  # Obsidian instance or a bind-mounted local path — green shouldn't depend on
-  # a desktop session existing anywhere. Edits are pushed from wherever the
-  # vault is actually edited (e.g. the Obsidian Git plugin); this just pulls.
-  #
-  # Same repo as obsidian-headless (modules/obsidian-headless.nix) — this
-  # just reads it with its own read-only deploy key, rather than sharing
-  # obsidian-headless's read-write one.
-  systemd.services.green-vault-sync =
-    let
-      # Pin github.com's published host keys instead of StrictHostKeyChecking=
-      # accept-new: this is a root-run oneshot service with no $HOME, so
-      # accept-new's "trust it and remember it in ~/.ssh/known_hosts" has
-      # nowhere reliable to persist to and fails with "Host key verification
-      # failed" every run. A static, declarative known_hosts file needs no
-      # runtime write and verifies strictly from the first connection.
-      # Keys fetched via `ssh-keyscan github.com` — see GitHub's published
-      # fingerprints: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints
-      githubKnownHosts = pkgs.writeText "github-known-hosts" ''
-        github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
-        github.com ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEmKSENjQEezOmxkZMy7opKgwFB9nkt5YRrYMjNuG5N87uRgg6CLrbo5wAdT/y6v0mKV0U2w0WZ2YB/++Tpockg=
-        github.com ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCj7ndNxQowgcQnjshcLrqPEiiphnt+VTTvDP6mHBL9j1aNUkY4Ue1gvwnGLVlOhGeYrnZaMgRK6+PKCUXaDbC7qtbW8gIkhL7aGCsOr/C56SJMy/BCZfxd1nWzAOxSDPgVsmerOBYfNqltV9/hWCqBywINIR+5dIg6JTJ72pcEpEjcYgXkE2YEFXV1JHnsKgbLWNlhScqb2UmyRkQyytRLtL+38TGxkxCflmO+5Z8CSSNY7GidjMIZ7Q4zMjA2n1nGrlTDkzwDCsw+wqFPGQA179cnfGWOWRVruj16z6XyvxvjJwbz0wQZ75XK5tKSb7FNyeIEs4TT4jk+S4dhPeAUC5y+bDYirYgM4GC7uEnztnZyaVWQ7B381AK4Qdrwt51ZqExKbQpTUNn+EjqoTwvqNj4kqx5QUCI0ThS/YkOxJCXmPUWZbhjpCg56i+2aB6CmK2JGhn57K5mj0MNdBXA4/WnwH6XoPWJzK5Nyu2zB3nAZp+S5hpQs+p1vN1/wsjk=
-      '';
-    in
-    {
-      description = "Pull the notes vault from its git remote";
-      after = [ "network-online.target" ];
-      wants = [ "network-online.target" ];
-
-      # `environment` (an attrset) renders a properly quoted `Environment=`
-      # line. The previous serviceConfig.Environment = [ "VAR=value with
-      # spaces" ] form doesn't quote the value — systemd's Environment=
-      # splits on whitespace to find multiple assignments, so it silently
-      # truncated GIT_SSH_COMMAND at the first space (down to just "ssh",
-      # dropping every -o flag). That's why this kept failing with "Host key
-      # verification failed" even though the full command worked fine when
-      # run manually: plain `ssh` with no StrictHostKeyChecking override
-      # falls back to the interactive default, which refuses outright with
-      # no TTY.
-      environment.GIT_SSH_COMMAND = "${pkgs.openssh}/bin/ssh -i ${config.sops.secrets.green_vault_deploy_key.path} -o IdentitiesOnly=yes -o UserKnownHostsFile=${githubKnownHosts} -o StrictHostKeyChecking=yes";
-
-      serviceConfig = {
-        Type = "oneshot";
-        # Runs as root: needs to restart green.service on a change, and the
-        # vault directory is chowned to green at the end of each run anyway.
-        ExecStart = pkgs.writeShellScript "green-vault-sync" ''
-          set -euo pipefail
-          vault=/var/lib/green/vault
-          # Scoped to exactly $vault (not a blanket safe.directory=*): this
-          # service runs as root, and the directory ends up owned by `green`
-          # (chown below), so git's post-CVE-2022-24765 ownership check sees
-          # a root process touching a non-root-owned repo and refuses unless
-          # told this exact path is expected.
-          git="${pkgs.git}/bin/git -c safe.directory=$vault"
-
-          if [ -d "$vault/.git" ]; then
-            before=$($git -C "$vault" rev-parse HEAD)
-            $git -C "$vault" pull --ff-only
-          else
-            before=""
-            $git clone --depth 1 git@github.com:covercash2/obsidian-vault.git "$vault"
-          fi
-          after=$($git -C "$vault" rev-parse HEAD)
-
-          chown -R green:green "$vault"
-
-          if [ "$before" != "$after" ]; then
-            systemctl restart green.service
-          fi
-        '';
-      };
-    };
-
-  systemd.timers.green-vault-sync = {
-    description = "Periodically pull the notes vault";
-    wantedBy = [ "timers.target" ];
-    timerConfig = {
-      OnBootSec = "2min";
-      OnUnitActiveSec = "1h";
-      Persistent = true;
-    };
-  };
-
   hardware.nvidia-container-toolkit = {
     enable = true;
     device-name-strategy = "type-index";
@@ -123,18 +39,6 @@
     };
 
     tailscale.permitCertUid = "caddy";
-
-    # headless Obsidian + Dataview + Local REST API/MCP for Hermes — see
-    # modules/obsidian-headless.nix. Separate from the plain bind-mounted
-    # vault above: this one needs the real Obsidian plugin runtime for
-    # Dataview, and writes back to the vault repo, so it keeps its own
-    # synced clone under a dedicated user rather than touching chrash's vault.
-    obsidian-headless = {
-      enable = true;
-      repoUrl = "git@github.com:covercash2/obsidian-vault.git";
-      deployKeyFile = config.sops.secrets.obsidian_vault_deploy_key.path;
-      localRestApiDataJsonFile = config.sops.templates."obsidian-local-rest-api-data.json".path;
-    };
 
     green = {
       enable = true;
@@ -191,14 +95,6 @@
           url = "alertmanager.green.chrash.net";
           description = "Prometheus Alertmanager";
         };
-        obsidian = {
-          url = "obsidian.green.chrash.net";
-          description = "Obsidian Local REST API (for hermes-agent on hoss)";
-        };
-#        silverbullet = {
-#          url = "silverbullet.green.chrash.net";
-#          description = "SilverBullet wiki";
-#        };
       };
 
       auth = {
@@ -325,24 +221,6 @@
           '';
         };
 
-        # Obsidian Local REST API plugin — "Non-encrypted (HTTP) Server"
-        # enabled, binds 127.0.0.1:27123 by default (same host as Caddy).
-        # Its own HTTPS listener (27124, self-signed, loopback-named) stays
-        # unused; this is the only route in.
-        ${config.services.green.routes.obsidian.url} = {
-          extraConfig = ''
-            tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
-            reverse_proxy localhost:27123
-          '';
-        };
-
-#        ${config.services.green.routes.silverbullet.url} = {
-#          extraConfig = ''
-#            tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
-#            reverse_proxy localhost:${toString config.services.silverbullet.listenPort}
-#          '';
-#        };
-
         ${config.services.green.routes.zwave.url} = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
@@ -418,6 +296,11 @@
               isDefault = true;
               jsonData.timeInterval = "5s";
             }
+            {
+              name = "Loki";
+              type = "loki";
+              url = "http://localhost:${toString config.services.loki.configuration.server.http_listen_port}";
+            }
           ];
         };
         dashboards.settings = {
@@ -432,6 +315,59 @@
             }
           ];
         };
+      };
+    };
+    # logs
+    log-shipper = {
+      enable = true;
+      lokiUrl = "http://localhost:${toString config.services.loki.configuration.server.http_listen_port}";
+    };
+    loki = {
+      enable = true;
+      configuration = {
+        auth_enabled = false;
+        server = {
+          http_listen_port = 3100;
+          grpc_listen_address = "127.0.0.1";
+          grpc_listen_port = 9096;
+        };
+        common = {
+          instance_addr = "127.0.0.1";
+          path_prefix = "/var/lib/loki";
+          replication_factor = 1;
+          ring.kvstore.store = "inmemory";
+          storage.filesystem = {
+            chunks_directory = "/var/lib/loki/chunks";
+            rules_directory = "/var/lib/loki/rules";
+          };
+        };
+        schema_config.configs = [
+          {
+            from = "2024-01-01";
+            store = "tsdb";
+            object_store = "filesystem";
+            schema = "v13";
+            index = {
+              prefix = "index_";
+              period = "24h";
+            };
+          }
+        ];
+        compactor = {
+          working_directory = "/var/lib/loki/compactor";
+          retention_enabled = true;
+          delete_request_store = "filesystem";
+        };
+        limits_config = {
+          retention_period = "720h";
+          # keep the label set to what the shipper sends
+          discover_service_name = [ ];
+          discover_log_levels = false;
+          shard_streams.enabled = false;
+          per_stream_rate_limit = "3MB";
+          per_stream_rate_limit_burst = "10MB";
+        };
+        analytics.reporting_enabled = false;
       };
     };
     # metrics
@@ -485,6 +421,10 @@
       443
       80
       (config.services.ultron.port)
+    ];
+    # log ingest: tailnet only
+    interfaces.tailscale0.allowedTCPPorts = [
+      config.services.loki.configuration.server.http_listen_port
     ];
   };
 

@@ -46,6 +46,11 @@ in
     tailscale.permitCertUid = "caddy";
     blueman.enable = true;
 
+    log-shipper = {
+      enable = true;
+      lokiUrl = "http://green.faun-truck.ts.net:3100";
+    };
+
     sunshine = {
       enable = true;
       capSysAdmin = true;

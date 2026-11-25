@@ -172,8 +172,18 @@ check_obsidian_plugin:
 
 # guard against an accidentally-committed plaintext secret: every value in
 # secrets/*.yaml besides the sops metadata block must be sops-encrypted.
+# also rejects an unquoted `lastmodified:` timestamp: sops-nix's
+# sops-install-secrets parses it as time.Time and fails the whole
+# setupSecrets activation step (every secret on the host stops installing).
+# nuenv/sops.nu quotes it on write; this catches anything that bypasses it.
 check_secrets:
   #!/usr/bin/env nu
+  let unquoted = (ls secrets/*.yaml | get name | where {|f| (open --raw $f) =~ '(?m)^\s*lastmodified:\s*[0-9]'})
+  if not ($unquoted | is-empty) {
+    print $"unquoted `lastmodified:` timestamp, which sops-nix rejects, in: ($unquoted | str join ', ')"
+    print "fix: re-save with `secrets add`/`secrets edit` (nuenv/sops.nu), or quote the value by hand"
+    exit 1
+  }
   let results = (ls secrets/*.yaml | get name | each {|f|
     let data = (open $f)
     let leaks = ($data | columns | where $it != "sops" | where {|k| not ($data | get $k | into string | str starts-with "ENC[")})

@@ -25,11 +25,5 @@
       group = "iot";
       createHome = false;
     };
-    # zwave-js = {
-    #   isSystemUser = true;
-    #   description = "Z-Wave JS user";
-    #   group = "iot";
-    #   createHome = false;
-    # };
   };
 }
