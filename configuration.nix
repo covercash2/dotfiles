@@ -128,6 +128,15 @@
 
   services.tailscale.enable = true;
 
+  services.fail2ban = {
+    enable = true;
+    maxretry = 5;
+    ignoreIP = [
+      # tailscale trusted machines
+      "green" "hoss" "eve"
+    ];
+  };
+
   environment.variables.EDITOR = "nvim";
   environment.variables.PAGER = "ov";
 

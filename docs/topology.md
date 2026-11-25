@@ -122,10 +122,23 @@ graph TD
 
     prom --> am --> ntfy
     prom --> grafana
+
+    loki[Loki]
+    vector_green[Vector @ green]
+    vector_hoss[Vector @ hoss]
+    vector_foundry[Vector @ foundry]
+
+    vector_green -->|journal, localhost:3100| loki
+    vector_hoss -->|journal, tailnet:3100| loki
+    vector_foundry -->|journal, tailnet:3100| loki
+    loki --> grafana
 ```
 
 node_exporter runs as a Podman container on each machine.
 see `oci-containers.containers.node_exporter` in each host's module.
+
+logs are shipped by Vector ([`modules/log-shipper.nix`](../modules/log-shipper.nix)) to Loki on green.
+see [logging.md](./logging.md) for querying and retention.
 
 ---
 

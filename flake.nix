@@ -119,6 +119,7 @@
           ./modules/homeassistant.nix
           ./modules/openssh.nix
           ./modules/postgres.nix
+          ./modules/silverbullet.nix
           ./modules/steam_server.nix
           ./modules/sunshine.nix
           ./modules/thread.nix
@@ -129,6 +130,7 @@
           ./modules/ntfy.nix
           ./modules/sops.nix
           ./modules/alerting.nix
+          ./modules/log-shipper.nix
 
           # ./modules/actualbudget.nix
           # ./modules/immich.nix
@@ -152,6 +154,7 @@
             ./modules/hoss-builder.nix
             ./modules/shared-ca.nix
             ./modules/hermes.nix
+            ./modules/log-shipper.nix
             djinn.nixosModules.default
             green.nixosModules.default
             sops-nix.nixosModules.sops
@@ -177,6 +180,7 @@
             ./modules/foundry.nix
             ./modules/adguard-replica.nix
             ./modules/openssh.nix
+            ./modules/log-shipper.nix
             disko.nixosModules.disko
             home-manager.nixosModules.home-manager
             {

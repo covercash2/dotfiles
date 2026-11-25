@@ -32,6 +32,20 @@ def secrets_file [host: string] {
   $"($REPO)/secrets/($host).yaml" | path expand
 }
 
+
+# rops writes `lastmodified:` as a bare timestamp, which newer sops-nix
+# (sops-install-secrets) parses as time.Time and rejects ("'lastmodified'
+# expected type 'string'"), failing the whole setupSecrets activation step.
+# Quote it. Safe: the sops MAC doesn't cover this field.
+def quote_lastmodified []: string -> string {
+  $in | str replace --all --regex '(?m)^(\s*lastmodified:\s*)([0-9TZ:+.-]+)\s*$' "${1}'${2}'"
+}
+
+# yaml on stdin -> encrypted for `pubkey` -> saved at `path`, sops-nix-safe.
+def save_encrypted [pubkey: string, path: string] {
+  $in | ^rops encrypt --age $pubkey -f yaml | quote_lastmodified | save --force $path
+}
+
 def host_pubkey [host: string] {
   let key = ($HOST_PUBKEYS | get -o $host)
   if $key == null {
@@ -103,8 +117,7 @@ export def "secrets add" [
 
   $updated
   | to yaml
-  | ^rops encrypt --age $pubkey -f yaml
-  | save --force $path
+  | save_encrypted $pubkey $path
 
   print $"saved '($key)' to ($path)"
 }
@@ -134,8 +147,7 @@ export def "secrets init" [
 
   {$key: $value}
   | to yaml
-  | ^rops encrypt --age $pubkey -f yaml
-  | save --force $path
+  | save_encrypted $pubkey $path
 
   print $"created ($path) with key '($key)'"
 }
@@ -158,4 +170,6 @@ export def "secrets edit" [
   with_age_key {
     ^rops edit (secrets_file $host)
   }
+  let path = (secrets_file $host)
+  open --raw $path | quote_lastmodified | save --force $path
 }

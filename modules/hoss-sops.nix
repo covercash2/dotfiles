@@ -86,6 +86,19 @@ in
       mode = "0400";
     };
 
+    secrets.wiki_git_token = {
+      sopsFile = ../secrets/hoss.yaml;
+      mode = "0400";
+    };
+
+    # consumed by modules/hermes.nix.
+    templates."hermes-wiki-env" = {
+      content = ''
+        WIKI_GIT_TOKEN=${config.sops.placeholder.wiki_git_token}
+      '';
+      mode = "0400";
+    };
+
     # token.json from a gmail.readonly InstalledAppFlow, run on a machine
     # with a browser (never on hoss, which is headless). Owned by hermes
     # directly: unlike the other secrets above, the Gmail tool opens this

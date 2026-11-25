@@ -86,6 +86,11 @@
     };
   };
 
+  services.log-shipper = {
+    enable = true;
+    lokiUrl = "http://green.faun-truck.ts.net:3100";
+  };
+
   # Ingress: proxy public traffic to internal services over Tailscale
   services.caddy = {
     enable = true;
