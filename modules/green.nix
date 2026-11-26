@@ -195,6 +195,10 @@
           url = "obsidian.green.chrash.net";
           description = "Obsidian Local REST API (for hermes-agent on hoss)";
         };
+#        silverbullet = {
+#          url = "silverbullet.green.chrash.net";
+#          description = "SilverBullet wiki";
+#        };
       };
 
       auth = {
@@ -331,6 +335,13 @@
             reverse_proxy localhost:27123
           '';
         };
+
+#        ${config.services.green.routes.silverbullet.url} = {
+#          extraConfig = ''
+#            tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+#            reverse_proxy localhost:${toString config.services.silverbullet.listenPort}
+#          '';
+#        };
 
         ${config.services.green.routes.zwave.url} = {
           extraConfig = ''
