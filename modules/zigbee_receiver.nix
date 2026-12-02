@@ -102,7 +102,7 @@
         frontend = {
           enabled = true;
           port = 8877;
-          host = "192.168.2.216";
+          host = "192.168.1.216";
         };
 
         # TODO: DELETE once the SLZB-MR1U migration is confirmed stable.
@@ -117,7 +117,7 @@
         # same stack as the old Sonoff so the coordinator backup restores);
         # port 6638 = the EFR32MG21 radio (ember). Static IP set on the device.
         serial = {
-          port = "tcp://192.168.2.165:7638";
+          port = "tcp://192.168.1.165:7638";
           adapter = "zstack";
           baudrate = 115200; # ignored over TCP; kept to match SLZB's generated config
           disable_led = false;

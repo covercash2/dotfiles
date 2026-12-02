@@ -1,6 +1,6 @@
 # SLZB-MR1U Zigbee/Z-Wave coordinator (SMLIGHT firmware, hostname `iot-radio`)
 # — the network-attached radio zigbee2mqtt talks to over
-# tcp://192.168.2.165:7638 (see modules/zigbee_receiver.nix).
+# tcp://192.168.1.165:7638 (see modules/zigbee_receiver.nix).
 #
 # code-as-documentation for the read-only HTTP endpoints found while
 # debugging why zigbee devices weren't showing up in Home Assistant.
@@ -14,7 +14,7 @@
 # `slzb config` in particular returns plaintext secrets (WiFi password, admin
 # credentials, VPN keys) — redacted by default, pass --raw to see everything.
 
-const BASE = "http://192.168.2.165"
+const BASE = "http://192.168.1.165"
 
 # known-sensitive fields in the /config response, redacted by default
 const SENSITIVE_FIELDS = [

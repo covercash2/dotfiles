@@ -21,17 +21,12 @@ in
   networking = {
     hostName = "hoss";
     interfaces.enp5s0 = {
-      useDHCP = false;
-      # this feels like kind of a land mine
-      ipv4.addresses = [{
-        address = "192.168.2.136";
-        prefixLength = 24;
-      }];
+      useDHCP = true;
       wakeOnLan = {
         enable = true;
       };
     };
-    defaultGateway = "192.168.2.1";
+    defaultGateway = "192.168.1.1";
   };
 
   hardware = {
