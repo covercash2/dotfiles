@@ -9,16 +9,10 @@
   networking = {
     hostName = "green";
     interfaces.enp5s0 = {
-      useDHCP = false;
-      ipv4.addresses = [
-        {
-          address = "192.168.2.216";
-          prefixLength = 24;
-        }
-      ];
+      useDHCP = true;
     };
     nameservers = [ "127.0.0.1" ];
-    defaultGateway = "192.168.2.1";
+    defaultGateway = "192.168.1.1";
   };
 
   nix.settings.max-jobs = lib.mkForce 1;

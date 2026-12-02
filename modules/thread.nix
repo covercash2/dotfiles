@@ -21,7 +21,7 @@ let
   # TODO: confirm this is a static reservation on the router — SMLight's web
   # UI (currently showing this as the radio's address) doesn't guarantee it
   # survives a DHCP lease renewal.
-  radioAddress = "192.168.2.165";
+  radioAddress = "192.168.1.165";
   radioPort = 6638;
   # From the SLZB-MR1U web UI: Serial Speed reported for the Thread radio.
   baudrate = 460800;

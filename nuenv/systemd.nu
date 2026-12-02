@@ -87,10 +87,24 @@ export def "sysd logs" [
     ($result
     | rename --block {str snake-case}
     | move message --first
+    | each {|line| $line | message parse}
     )
   } else {
     $result
   }
+}
+
+# the logs from systemd often come as raw ASCII for some reason.
+# mapping each int to a `char` seems to fix it.
+def "message parse" [] {
+  $in
+  | update message {|entry|
+      let message = $entry.message
+      match $message {
+        [..] => $"($message | each {|c| char --integer $c} | str join)"
+        _ => $message
+      }
+    }
 }
 
 export def "sysd logs message" [
