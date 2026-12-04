@@ -36,6 +36,27 @@ just deploy-foundry
 
 reinstall only. not for routine updates.
 
+## locked out of `ssh`
+
+`foundry` accepts public keys only, and no account has a password, so the
+droplet console can't log in either. the keys come from
+`https://github.com/covercash2.keys` (see `configuration.nix`).
+
+if key login stops working:
+
+1. in the DigitalOcean dashboard, open the droplet's **Recovery** page and
+   boot from the recovery ISO.
+2. mount the root filesystem (disko layout: see
+   [`modules/foundry-disk.nix`](../modules/foundry-disk.nix)) and `chroot`
+   into it.
+3. fix the cause (a wrong key, a bad `sshd` setting), then reboot from disk.
+
+DigitalOcean's "reset root password" needs the DO guest agent, which a
+`nixos-anywhere` install doesn't include — don't rely on it.
+
+before changing `sshd` or accounts, keep a second `ssh` session open and
+check that a fresh key login works before closing it.
+
 ## home-manager only
 
 for home-manager-only changes, run directly on `foundry` instead:

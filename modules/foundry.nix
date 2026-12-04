@@ -54,9 +54,6 @@
     };
   };
 
-  users.users.root.initialPassword = "foundry";
-  users.users.chrash.initialPassword = "foundry";
-
   security.sudo.wheelNeedsPassword = false;
 
   # trust the homelab shared CA so green's services work without cert errors
@@ -67,25 +64,6 @@
     ghostty.terminfo # xterm-ghostty terminal type for SSH sessions
     vim
   ];
-  virtualisation = {
-    containers.enable = true;
-    podman = {
-      enable = true;
-      defaultNetwork.settings.dns_enabled = true;
-    };
-
-    oci-containers.containers = {
-      # prometheus exporter for system info
-      node_exporter = {
-        image = "quay.io/prometheus/node-exporter:latest";
-        volumes = [ "/:/host:ro,rslave" ];
-        pull = "newer";
-        extraOptions = [ "--network=host" "--pid=host" ];
-        cmd = [ "--path.rootfs=/host" ];
-      };
-    };
-  };
-
   services.log-shipper = {
     enable = true;
     lokiUrl = "https://loki.green.chrash.net";
@@ -123,7 +101,6 @@
     allowedTCPPorts = [
       80   # HTTP (ACME challenge + redirect)
       443  # HTTPS
-      9100 # node_exporter for prometheus system resource metrics
     ];
   };
 }
