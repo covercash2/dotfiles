@@ -8,11 +8,8 @@
 
   networking = {
     hostName = "green";
-    interfaces.enp5s0 = {
-      useDHCP = true;
-    };
+    # enp5s0 gets its address over DHCP from NetworkManager (modules/desktop.nix)
     nameservers = [ "127.0.0.1" ];
-    defaultGateway = "192.168.1.1";
   };
 
   nix.settings.max-jobs = lib.mkForce 1;
