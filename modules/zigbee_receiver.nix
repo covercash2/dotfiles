@@ -102,16 +102,8 @@
         frontend = {
           enabled = true;
           port = 8877;
-          host = "192.168.1.216";
+          host = "127.0.0.1";
         };
-
-        # TODO: DELETE once the SLZB-MR1U migration is confirmed stable.
-        # Previous coordinator: Sonoff Zigbee 3.0 USB Dongle Plus (CC2652P),
-        # attached to green over USB via the ttyUSBSonoffZigbee udev symlink.
-        # serial = {
-        #   port = "/dev/ttyUSBSonoffZigbee";
-        #   adapter = "zstack";
-        # };
 
         # SLZB-MR1U over the network. Port 7638 = CC2652P7 radio (Z-Stack,
         # same stack as the old Sonoff so the coordinator backup restores);

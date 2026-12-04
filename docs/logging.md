@@ -26,7 +26,8 @@ as JSON, so filter it with `| json`.
 
 - logs older than 30 days are deleted by the Loki compactor
 - data lives in `/var/lib/loki` on green
-- ingest on port 3100 is open on the `tailscale0` interface only, with no authentication
+- Loki listens on `127.0.0.1:3100` only. hosts reach it at `https://loki.green.chrash.net` through
+  Caddy, which answers `403` to anything outside the tailnet. Loki itself has no authentication
 
 ## secrets in logs
 

@@ -92,6 +92,10 @@
           url = "alertmanager.green.chrash.net";
           description = "Prometheus Alertmanager";
         };
+        loki = {
+          url = "loki.green.chrash.net";
+          description = "Loki log ingest and query API";
+        };
       };
 
       auth = {
@@ -218,6 +222,16 @@
           '';
         };
 
+        # Loki has no auth, so only the tailnet and this host may reach it
+        ${config.services.green.routes.loki.url} = {
+          extraConfig = ''
+            tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+            @outside not remote_ip 100.64.0.0/10 fd7a:115c:a1e0::/48 127.0.0.1 ::1
+            respond @outside 403
+            reverse_proxy 127.0.0.1:${toString config.services.loki.configuration.server.http_listen_port}
+          '';
+        };
+
         ${config.services.green.routes.zwave.url} = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
@@ -296,7 +310,7 @@
             {
               name = "Loki";
               type = "loki";
-              url = "http://localhost:${toString config.services.loki.configuration.server.http_listen_port}";
+              url = "http://127.0.0.1:${toString config.services.loki.configuration.server.http_listen_port}";
             }
           ];
         };
@@ -317,13 +331,15 @@
     # logs
     log-shipper = {
       enable = true;
-      lokiUrl = "http://localhost:${toString config.services.loki.configuration.server.http_listen_port}";
+      lokiUrl = "http://127.0.0.1:${toString config.services.loki.configuration.server.http_listen_port}";
     };
     loki = {
       enable = true;
       configuration = {
         auth_enabled = false;
         server = {
+          # reached through Caddy (loki.green.chrash.net), not directly
+          http_listen_address = "127.0.0.1";
           http_listen_port = 3100;
           grpc_listen_address = "127.0.0.1";
           grpc_listen_port = 9096;
@@ -418,10 +434,6 @@
       443
       80
       (config.services.ultron.port)
-    ];
-    # log ingest: tailnet only
-    interfaces.tailscale0.allowedTCPPorts = [
-      config.services.loki.configuration.server.http_listen_port
     ];
   };
 
