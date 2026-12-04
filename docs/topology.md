@@ -129,8 +129,8 @@ graph TD
     vector_foundry[Vector @ foundry]
 
     vector_green -->|journal, localhost:3100| loki
-    vector_hoss -->|journal, tailnet:3100| loki
-    vector_foundry -->|journal, tailnet:3100| loki
+    vector_hoss -->|journal, https via Caddy| loki
+    vector_foundry -->|journal, https via Caddy| loki
     loki --> grafana
 ```
 

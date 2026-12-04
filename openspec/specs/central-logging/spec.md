@@ -43,15 +43,15 @@ the central store SHALL delete logs older than 30 days and SHALL NOT grow withou
 - **THEN** the entry is no longer returned by queries
 
 ### Requirement: Ingest is reachable only over Tailscale
-the store's ingest port SHALL accept connections only on green's Tailscale interface.
+the store SHALL be reachable over HTTPS at `https://loki.green.chrash.net`, only from Tailscale and from green itself. it SHALL NOT be reachable on any other network address or port.
 
 #### Scenario: tailnet host can push
-- **WHEN** a shipper on hoss connects to green over Tailscale
-- **THEN** the push succeeds
+- **WHEN** a shipper on hoss pushes logs to `https://loki.green.chrash.net`
+- **THEN** the certificate verifies and the push succeeds
 
 #### Scenario: LAN host cannot push
-- **WHEN** a non-Tailscale client connects to the ingest port on green's LAN address
-- **THEN** the connection is refused or dropped
+- **WHEN** a non-Tailscale client connects to port 3100 on green's LAN address, or requests `https://loki.green.chrash.net`
+- **THEN** the port connection is refused or dropped, and the HTTPS request gets `403` with no log data
 
 ### Requirement: Logs are queryable from Grafana
 Grafana on green SHALL provide a Loki datasource, provisioned declaratively, without changing the default datasource.

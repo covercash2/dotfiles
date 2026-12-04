@@ -47,7 +47,7 @@ in
 
     log-shipper = {
       enable = true;
-      lokiUrl = "http://green.faun-truck.ts.net:3100";
+      lokiUrl = "https://loki.green.chrash.net";
     };
 
     sunshine = {
