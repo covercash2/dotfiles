@@ -123,7 +123,6 @@ in
 
   networking.firewall = {
     enable = true;
-    allowedTCPPorts = [ 9100 ]; # node_exporter for Prometheus on green
   };
 
   # trust the homelab shared CA so green's services work without cert errors
@@ -177,17 +176,6 @@ in
       enable = true;
       # Required for containers under podman-compose to be able to talk to each other.
       defaultNetwork.settings.dns_enabled = true;
-    };
-
-    oci-containers.containers = {
-      # prometheus exporter for system info
-      node_exporter = {
-        image = "quay.io/prometheus/node-exporter:latest";
-        volumes = ["/:/host:ro,rslave"];
-        pull = "newer";
-        extraOptions = [ "--network=host" "--pid=host" ];
-        cmd = [ "--path.rootfs=/host" ];
-      };
     };
   };
 }

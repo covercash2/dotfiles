@@ -8,8 +8,9 @@
     # permitRootLogin = false;
     settings = {
       PermitRootLogin = "no";
-      PasswordAuthentication = true;
-      KbdInteractiveAuthentication = true;
+      # keys only: authorized keys come from configuration.nix
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
     };
   };
 }

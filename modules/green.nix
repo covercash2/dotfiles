@@ -425,6 +425,8 @@
     };
   };
 
+  services.node-exporter-tailnet.openTailnetFirewall = false;
+
   networking.firewall = {
     enable = true;
     allowedTCPPorts = [
@@ -465,19 +467,6 @@
 
       # Required for containers under podman-compose to be able to talk to each other.
       defaultNetwork.settings.dns_enabled = true;
-    };
-    oci-containers.containers = {
-      # prometheus exporter for system info
-      node_exporter = {
-        image = "quay.io/prometheus/node-exporter:latest";
-        volumes = [ "/:/host:ro,rslave" ];
-        pull = "newer";
-        extraOptions = [
-          "--network=host"
-          "--pid=host"
-        ];
-        cmd = [ "--path.rootfs=/host" ];
-      };
     };
   };
 

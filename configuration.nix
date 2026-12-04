@@ -131,9 +131,12 @@
   services.fail2ban = {
     enable = true;
     maxretry = 5;
+    # repeat offenders get longer bans
+    bantime-increment.enable = true;
     ignoreIP = [
-      # tailscale trusted machines
-      "green" "hoss" "eve"
+      # the whole tailnet; hostnames only resolve if MagicDNS is up at start
+      "100.64.0.0/10"
+      "fd7a:115c:a1e0::/48"
     ];
   };
 
