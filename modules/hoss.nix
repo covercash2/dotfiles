@@ -20,13 +20,12 @@ in
 
   networking = {
     hostName = "hoss";
+    # enp5s0 gets its address over DHCP from NetworkManager (modules/desktop.nix)
     interfaces.enp5s0 = {
-      useDHCP = true;
       wakeOnLan = {
         enable = true;
       };
     };
-    defaultGateway = "192.168.1.1";
   };
 
   hardware = {
