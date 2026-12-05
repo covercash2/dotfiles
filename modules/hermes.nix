@@ -43,6 +43,7 @@ in
       git
       jujutsu
       jq
+      openspec
       python314
       python314Packages.google-auth
       python314Packages.google-auth-oauthlib
