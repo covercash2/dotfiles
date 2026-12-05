@@ -1,0 +1,40 @@
+# Spec Delta
+
+## Purpose
+
+define which tailnet nodes may reach which services, so a compromised internet-facing node cannot reach internal services it does not need.
+
+## ADDED Requirements
+
+### Requirement: foundry reaches only its required services
+foundry SHALL be able to open connections on the tailnet only to green's HTTPS port and green's internal-DNS port. all other tailnet destinations SHALL be refused.
+
+#### Scenario: required ingress works
+- **WHEN** a request arrives at foundry's public vhost
+- **THEN** foundry proxies it to green over Tailscale and the response is served
+
+#### Scenario: internal zone forwarding works
+- **WHEN** foundry's AdGuard replica resolves a `*.chrash.net` name
+- **THEN** it reaches green's internal DNS and returns the answer
+
+#### Scenario: database is unreachable from foundry
+- **WHEN** foundry connects to green on port 5432 or to hoss on any port
+- **THEN** the connection is refused or times out
+
+### Requirement: Administrative reach is preserved
+the operator's own devices and green SHALL keep the access they need to manage and monitor foundry.
+
+#### Scenario: monitoring and sync
+- **WHEN** Prometheus on green scrapes foundry and AdGuard sync pushes to foundry
+- **THEN** both succeed
+
+#### Scenario: administration
+- **WHEN** the operator connects to foundry over SSH from a tailnet device
+- **THEN** the connection succeeds
+
+### Requirement: Policy changes are tested before they apply
+the tailnet policy SHALL include tests asserting the allowed and denied connections above.
+
+#### Scenario: a policy that breaks ingress
+- **WHEN** an edit would deny foundry's access to green on port 443
+- **THEN** the policy tests fail and the change is not saved

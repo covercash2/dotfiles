@@ -109,7 +109,6 @@
           ./modules/desktop.nix
           # ./modules/apollo_router.nix
           ./modules/green.nix
-          ./modules/obsidian-headless.nix
 
           ./modules/adguard.nix
           ./modules/adguardhome-sync.nix
@@ -131,6 +130,7 @@
           ./modules/sops.nix
           ./modules/alerting.nix
           ./modules/log-shipper.nix
+          ./modules/node-exporter.nix
 
           # ./modules/actualbudget.nix
           # ./modules/immich.nix
@@ -155,6 +155,7 @@
             ./modules/shared-ca.nix
             ./modules/hermes.nix
             ./modules/log-shipper.nix
+            ./modules/node-exporter.nix
             djinn.nixosModules.default
             green.nixosModules.default
             sops-nix.nixosModules.sops
@@ -181,6 +182,7 @@
             ./modules/adguard-replica.nix
             ./modules/openssh.nix
             ./modules/log-shipper.nix
+            ./modules/node-exporter.nix
             disko.nixosModules.disko
             home-manager.nixosModules.home-manager
             {

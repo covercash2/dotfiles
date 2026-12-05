@@ -291,8 +291,8 @@
         };
         security = {
           admin_user = "admin";
-          admin_password = "admin";
-          secret_key = "change_this_secret_key_for_production";
+          admin_password = "$__file{${config.sops.secrets.grafana_admin_password.path}}";
+          secret_key = "$__file{${config.sops.secrets.grafana_secret_key.path}}";
         };
       };
       provision = {
@@ -425,6 +425,8 @@
     };
   };
 
+  services.node-exporter-tailnet.openTailnetFirewall = false;
+
   networking.firewall = {
     enable = true;
     allowedTCPPorts = [
@@ -465,19 +467,6 @@
 
       # Required for containers under podman-compose to be able to talk to each other.
       defaultNetwork.settings.dns_enabled = true;
-    };
-    oci-containers.containers = {
-      # prometheus exporter for system info
-      node_exporter = {
-        image = "quay.io/prometheus/node-exporter:latest";
-        volumes = [ "/:/host:ro,rslave" ];
-        pull = "newer";
-        extraOptions = [
-          "--network=host"
-          "--pid=host"
-        ];
-        cmd = [ "--path.rootfs=/host" ];
-      };
     };
   };
 
