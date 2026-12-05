@@ -9,6 +9,6 @@
 
 ## 2. Zigbee pairing
 
-- [ ] 2.1 remove the `permit_join` line from `modules/zigbee_receiver.nix` and verify the configuration builds and `grep -n permit_join modules/zigbee_receiver.nix` prints nothing
+- [x] 2.1 remove the `permit_join` line from `modules/zigbee_receiver.nix` and verify the configuration builds and `grep -n permit_join modules/zigbee_receiver.nix` prints nothing
 - [ ] 2.2 after deploying, verify the zigbee2mqtt frontend shows joining disabled and the journal does not log "allowing new devices to join"
 - [ ] 2.3 enable joining from the frontend once and verify it closes by itself when the timer ends
