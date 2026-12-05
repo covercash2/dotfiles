@@ -95,7 +95,6 @@
           experimental_event_entities = true;
           legacy_action_sensor = true;
         };
-        permit_join = true;
 
         # Web UI + network map, for debugging device availability/routing.
         # Bound to green's LAN address only — not reachable from the WAN.

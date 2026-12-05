@@ -291,8 +291,8 @@
         };
         security = {
           admin_user = "admin";
-          admin_password = "admin";
-          secret_key = "change_this_secret_key_for_production";
+          admin_password = "$__file{${config.sops.secrets.grafana_admin_password.path}}";
+          secret_key = "$__file{${config.sops.secrets.grafana_secret_key.path}}";
         };
       };
       provision = {
