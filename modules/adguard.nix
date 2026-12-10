@@ -5,8 +5,7 @@
 {
   services.adguardhome = {
     enable = true;
-    # only applies to the admin UI port, not DNS ports
-    openFirewall = true;
+    openFirewall = false;
     mutableSettings = false;
     port = 3000; # the port for the HTTP portal
     settings = {

@@ -174,6 +174,7 @@ with lib;
           ${config.services.green.routes.apollo_router.url} = {
             extraConfig = ''
               tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+              import tailnet_only
               reverse_proxy localhost:${toString config.services.apollo_router.port}
             '';
           };

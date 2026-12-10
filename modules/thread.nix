@@ -107,7 +107,6 @@ in
     "d /mnt/space/matter-server/data 0750 chrash users - -"
   ];
 
-  # 8080 = otbr-web UI, 8081 = OpenThread REST API, 5580 = matter-server
-  # websocket (consumed by Home Assistant's Matter integration).
-  networking.firewall.allowedTCPPorts = [ 8080 8081 5580 ];
+  # 8080 (otbr-web), 8081 (REST API) and 5580 (matter-server websocket) are
+  # reached by Home Assistant over localhost, so none are opened.
 }

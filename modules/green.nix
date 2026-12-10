@@ -135,24 +135,36 @@
     caddy = {
       enable = true;
 
+      # shared by every vhost on green: only the tailnet and this host
+      extraConfig = ''
+        (tailnet_only) {
+          @outside not remote_ip 100.64.0.0/10 fd7a:115c:a1e0::/48 127.0.0.1 ::1
+          respond @outside 403
+        }
+      '';
+
       virtualHosts = {
         "home.green.chrash.net" = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+            import tailnet_only
             reverse_proxy localhost:${toString config.services.green.port}
           '';
         };
 
         "green.faun-truck.ts.net" = {
           extraConfig = ''
-            handle_path /healthcheck {
-              respond "OK"
-            }
-            handle_path /ca {
-              # content-type / content-disposition are already set by the
-              # green backend's /api/ca handler — don't duplicate them here.
-              rewrite * /api/ca
-              reverse_proxy localhost:${toString config.services.green.port}
+            route {
+              import tailnet_only
+              handle_path /healthcheck {
+                respond "OK"
+              }
+              handle_path /ca {
+                # content-type / content-disposition are already set by the
+                # green backend's /api/ca handler — don't duplicate them here.
+                rewrite * /api/ca
+                reverse_proxy localhost:${toString config.services.green.port}
+              }
             }
           '';
         };
@@ -160,6 +172,7 @@
         "dev.green.chrash.net" = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+            import tailnet_only
             reverse_proxy localhost:10000
           '';
         };
@@ -167,6 +180,7 @@
         ${config.services.green.routes.foundry.url} = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+            import tailnet_only
             reverse_proxy localhost:30000
           '';
         };
@@ -174,6 +188,7 @@
         ${config.services.green.routes.adguard.url} = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+            import tailnet_only
             reverse_proxy localhost:${toString config.services.adguardhome.port}
           '';
         };
@@ -181,6 +196,7 @@
         ${config.services.green.routes.homeassistant.url} = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+            import tailnet_only
             reverse_proxy localhost:8123
           '';
         };
@@ -188,6 +204,7 @@
         ${config.services.green.routes.ultron.url} = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+            import tailnet_only
             reverse_proxy localhost:${toString config.services.ultron.port} {
               health_uri /healthcheck
             }
@@ -197,6 +214,7 @@
         ${config.services.green.routes.frigate.url} = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+            import tailnet_only
             reverse_proxy localhost:8971
           '';
         };
@@ -204,6 +222,7 @@
         ${config.services.green.routes.grafana.url} = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+            import tailnet_only
             reverse_proxy localhost:${toString config.services.grafana.settings.server.http_port}
           '';
         };
@@ -211,6 +230,7 @@
         ${config.services.green.routes.prometheus.url} = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+            import tailnet_only
             reverse_proxy localhost:${toString config.services.prometheus.port}
           '';
         };
@@ -218,6 +238,7 @@
         ${config.services.green.routes.alertmanager.url} = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+            import tailnet_only
             reverse_proxy localhost:${toString config.services.prometheus.alertmanager.port}
           '';
         };
@@ -226,8 +247,7 @@
         ${config.services.green.routes.loki.url} = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
-            @outside not remote_ip 100.64.0.0/10 fd7a:115c:a1e0::/48 127.0.0.1 ::1
-            respond @outside 403
+            import tailnet_only
             reverse_proxy 127.0.0.1:${toString config.services.loki.configuration.server.http_listen_port}
           '';
         };
@@ -235,6 +255,7 @@
         ${config.services.green.routes.zwave.url} = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+            import tailnet_only
             reverse_proxy localhost:${config.services.zwave-js-ui.settings.PORT}
           '';
         };
@@ -242,6 +263,7 @@
         ${config.services.green.routes.zigbee.url} = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+            import tailnet_only
             reverse_proxy ${config.services.zigbee2mqtt.settings.frontend.host}:${toString config.services.zigbee2mqtt.settings.frontend.port}
           '';
         };
@@ -249,6 +271,7 @@
         ${config.services.green.routes.miniflux.url} = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+            import tailnet_only
             reverse_proxy localhost:8585
           '';
         };
@@ -256,6 +279,7 @@
         "ntfy.green.chrash.net" = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+            import tailnet_only
             reverse_proxy localhost:8083
           '';
         };

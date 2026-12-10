@@ -75,6 +75,22 @@ graph LR
 Tailscale. internal clients reach `green` directly via AdGuard DNS.
 see [`modules/foundry.nix`](../modules/foundry.nix) and [`modules/green.nix`](../modules/green.nix).
 
+### exposure
+
+every `green` vhost imports the `tailnet_only` snippet (`modules/green.nix`),
+which answers `403` to anything outside Tailscale and `green` itself.
+
+- **open to the LAN on green:** `22`, `53`, `80`, `443`, and the ports of the
+  media and automation services in `networking.firewall.allowedTCPPorts`.
+  the AdGuard UI (`3000`), the Matter websocket (`5580`) and the OTBR ports
+  (`8080`, `8081`) are not; Home Assistant reaches them over localhost.
+- **tailnet only:** Postgres (`5432`, bound to loopback and `green`'s tailnet
+  address), `node_exporter` (`9100`), Loki and the other web UIs through Caddy.
+- **loopback only:** Ollama on `hoss` (`11434`).
+
+check the list with
+`nix eval --json .#nixosConfigurations.green.config.networking.firewall.allowedTCPPorts`.
+
 ---
 
 ## green — services

@@ -1,4 +1,4 @@
-{ pkgs, config, ... }:
+{ pkgs, config, lib, ... }:
 
 {
   services = {
@@ -9,6 +9,8 @@
       settings = {
         ssl = true;
         port = 5432; # default port echoed here for docs
+        # loopback plus green's tailnet address (see modules/dnsmasq.nix)
+        listen_addresses = lib.mkForce "127.0.0.1,100.64.163.18";
       };
       ensureUsers = [
         {
@@ -69,6 +71,13 @@
   networking.firewall.interfaces.tailscale0.allowedTCPPorts = [
     config.services.postgresql.settings.port
   ];
+
+  # the tailnet address does not exist until tailscaled has brought tailscale0 up
+  systemd.services.postgresql = {
+    after = [ "tailscaled.service" "network-online.target" ];
+    wants = [ "network-online.target" ];
+    serviceConfig.RestartSec = 5;
+  };
 
   # Automatically refresh collation versions after glibc upgrades to prevent
   # postgresql-setup.service from failing with a collation version mismatch.

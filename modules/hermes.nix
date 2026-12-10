@@ -39,16 +39,23 @@ in
     ];
 
     extraPackages = with pkgs; [
+      # CLI tools
       gh
       git
       jujutsu
       jq
       openspec
-      python314
+      ripgrep
+
+      # Python dependencies
       python314Packages.google-auth
       python314Packages.google-auth-oauthlib
       python314Packages.google-api-python-client
-      ripgrep
+
+      # dev tooling
+      python314
+      ruff
+      uv
     ];
 
     settings = {
@@ -81,18 +88,6 @@ in
       # user plugins are opt-in; see modules/hermes-plugins/ (gmail, ours)
       # and the catalog pin above (homeassistant, upstream).
       plugins.enabled = [ "gmail" "homeassistant" ];
-    };
-
-    # headless Obsidian + Dataview, served over MCP by the Local REST API
-    # plugin itself (/mcp/) — see modules/obsidian-headless.nix on green.
-    # Plain HTTP (not the plugin's self-signed-HTTPS port) since this is a
-    # cross-host call over Tailscale; the bearer token is the security
-    # boundary, same posture as everything else exposed that way in this repo.
-    mcpServers.obsidian-vault = {
-      url = "http://green.faun-truck.ts.net:27123/mcp/";
-      # literal ${...} — hermes resolves this itself at runtime from its own
-      # .env (see hermes-obsidian-env below), not a Nix-time substitution.
-      headers.Authorization = "Bearer \${OBSIDIAN_REST_API_KEY}";
     };
   };
 

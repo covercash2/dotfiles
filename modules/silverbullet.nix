@@ -21,6 +21,7 @@
         ${config.services.green.routes.silverbullet.url} = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+            import tailnet_only
             reverse_proxy 127.0.0.1:${toString config.services.silverbullet.listenPort}
           '';
         };

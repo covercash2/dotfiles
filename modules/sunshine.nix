@@ -28,6 +28,7 @@ in
         ${config.services.green.routes.sunshine.url} = {
           extraConfig = ''
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+            import tailnet_only
             reverse_proxy https://localhost:${toString webUIPort} {
               transport http {
                 tls_insecure_skip_verify
