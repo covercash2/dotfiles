@@ -71,8 +71,19 @@
     # the credential never appears in the Nix store.
     templates."green-env" = {
       content = ''
-        GREEN_DB_URL=postgres://green:${config.sops.placeholder.green_db_password}@localhost:${builtins.toString config.services.postgresql.settings.port}/green
+        GREEN_DB_URL=postgres://green:***@localhost:${builtins.toString config.services.postgresql.settings.port}/green
         GREEN_MQTT_PASSWORD=${config.sops.placeholder.mqtt_password}
+      '';
+      owner = "green";
+      group = "green";
+      mode = "0400";
+    };
+
+    templates."memory-env" = {
+      content = ''
+        DATABASE_URL=${config.sops.placeholder.memory_db_url}
+        OLLAMA_URL=${config.sops.placeholder.memory_ollama_url}
+        EMBEDDING_MODEL=${config.sops.placeholder.memory_embedding_model}
       '';
       owner = "green";
       group = "green";
