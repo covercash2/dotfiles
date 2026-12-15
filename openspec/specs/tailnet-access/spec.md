@@ -1,17 +1,21 @@
-# Spec Delta
+# tailnet-access Specification
 
 ## Purpose
 
 define which tailnet nodes may reach which services, so a compromised internet-facing node cannot reach internal services it does not need.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: foundry reaches only its required services
-foundry SHALL be able to open connections on the tailnet only to green's HTTPS port and green's internal-DNS port. all other tailnet destinations SHALL be refused.
+foundry SHALL be able to open connections on the tailnet only to green's HTTPS port, green's Foundry VTT port, and green's internal-DNS port. all other tailnet destinations SHALL be refused.
 
 #### Scenario: required ingress works
 - **WHEN** a request arrives at foundry's public vhost
 - **THEN** foundry proxies it to green over Tailscale and the response is served
+
+#### Scenario: Foundry VTT ingress works
+- **WHEN** a request arrives at `foundry.covercash.dev`
+- **THEN** foundry proxies it to green's Foundry VTT port over Tailscale and the response is served
 
 #### Scenario: internal zone forwarding works
 - **WHEN** foundry's AdGuard replica resolves a `*.chrash.net` name

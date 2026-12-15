@@ -103,7 +103,6 @@
         # Popular community lists
         "https://easylist.to/easylist/easylist.txt"                              # EasyList (general ads)
         "https://easylist.to/easylist/easyprivacy.txt"                           # EasyPrivacy (tracking)
-        "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus&showintro=0" # Peter Lowe's Ad Server List
 
         # Security & malware
         "https://adguardteam.github.io/HostlistsRegistry/assets/filter_9.txt"   # The Big List of Hacked Malware Web Sites
