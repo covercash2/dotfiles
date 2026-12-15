@@ -1,0 +1,117 @@
+# network runbook
+
+network settings that live outside this repo. the repo can't enforce or
+check them, so each entry says where it is configured and how to verify it.
+see [topology.md](./topology.md) for how the pieces fit together.
+
+## tailscale resolvers
+
+- **configured in:** Tailscale admin console → DNS → global nameservers.
+  tailnet-wide: a change affects every device.
+- **expected:** two resolvers on different hosts: `100.64.163.18` (green's
+  AdGuard) and `100.127.25.99` (foundry's AdGuard replica).
+- **check:** `tailscale dns status` on any device lists both.
+- **why:** with only green listed, green going down breaks lookups on every
+  device. the replica is kept in sync by `adguardhome-sync` every 30 minutes.
+  internal `*.chrash.net` names still need green; that is expected.
+- **before changing it:** add the second resolver, check one device with
+  `tailscale dns status` and `getent hosts github.com`, and keep the previous
+  list written down to revert. a bad tailnet DNS setting once broke the
+  internet for every device.
+
+## router reservations
+
+- **configured in:** the router's DHCP settings, outside the repo.
+  green and hoss use DHCP through NetworkManager, so their addresses only
+  stay put if the router reserves them.
+- **expected:**
+
+  | device | MAC | address |
+  |---|---|---|
+  | SLZB-MR1U radio | `80:B5:4E:97:CB:3C` | `192.168.1.165` |
+  | green (`enp5s0`) | `bc:5f:f4:1a:a5:8f` | its current lease (`ip -br -4 addr` on green) |
+
+- **check:** the router's lease table shows both as reserved, not just leased.
+  the radio's address is hard-coded in `modules/zigbee_receiver.nix` and
+  `modules/thread.nix`.
+- **after a router reset:** the reservations are gone. re-add them from this
+  table, then confirm `ssh green 'curl -s http://192.168.1.165/ha_info'`
+  answers.
+
+## tailscale ACL
+
+- **configured in:** Tailscale admin console → Access controls.
+- **check:** the ACL's built-in tests pass in the console, and
+  `tailscale status` on each host shows the peers you expect.
+- **note:** foundry is internet-facing. what it may reach on the tailnet is
+  its largest blast radius, so keep its access narrow.
+- **how it works:** foundry carries `tag:foundry` (set under Machines → Edit
+  ACL tags). tagged devices are not covered by the `autogroup:member` grant, so
+  foundry gets only the second grant. it needs `tcp:443` (ingress, Loki),
+  `tcp:30000` (the Foundry VTT vhost), and `udp:5354` (the AdGuard replica's
+  forward to dnsmasq). rules only add access, so a new flow foundry needs must
+  be added to that grant and to `tests`.
+- **undo:** remove the tag from foundry to give it full access again.
+
+policy as saved in the console:
+
+```jsonc
+{
+    // only you can put the foundry tag on a device
+    "tagOwners": {
+        "tag:foundry": ["autogroup:admin"],
+    },
+
+    "grants": [
+        // every device you own reaches everything, as before. tagged devices
+        // (foundry, once tagged) are not covered by this rule
+        {"src": ["autogroup:member"], "dst": ["*"], "ip": ["*"]},
+
+        // foundry: green's web server, the foundry vtt app, and internal dns
+        {
+            "src": ["tag:foundry"],
+            "dst": ["100.64.163.18"],
+            "ip":  ["tcp:443", "tcp:30000", "udp:5354"],
+        },
+    ],
+
+    "ssh": [
+        {
+            "action": "check",
+            "src":    ["autogroup:member"],
+            "dst":    ["autogroup:self"],
+            "users":  ["autogroup:nonroot", "root"],
+        },
+    ],
+
+    "tests": [
+        // foundry can reach what it needs on green
+        {
+            "src":    "tag:foundry",
+            "accept": ["100.64.163.18:443", "100.64.163.18:30000"],
+        },
+        // and nothing else: postgres, prometheus, ssh on green, anything on hoss
+        {"src": "tag:foundry", "deny": [
+            "100.64.163.18:5432",
+            "100.64.163.18:9090",
+            "100.64.163.18:22",
+            "100.74.58.55:22",
+            "100.74.58.55:11434",
+        ]},
+        // udp needs its own test; if the editor rejects "proto", delete this line
+        {"src": "tag:foundry", "proto": "udp", "accept": ["100.64.163.18:5354"]},
+        // your devices keep reaching foundry (prometheus, adguard sync, ssh)
+        {
+            "src":    "100.64.163.18",
+            "accept": ["100.127.25.99:9100", "100.127.25.99:3000", "100.127.25.99:22"],
+        },
+        {"src": "100.74.58.55", "accept": ["100.127.25.99:22"]},
+    ],
+}
+```
+
+## foundry upstream resolvers
+
+not out-of-repo, but easy to miss: foundry resolves through two public
+upstreams set in `modules/foundry.nix`. check with `resolvectl status` on
+foundry.

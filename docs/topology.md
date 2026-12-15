@@ -22,11 +22,11 @@ all NixOS machines share [`configuration.nix`](../configuration.nix) as a base.
 ```mermaid
 graph TD
     internet([Internet])
-    router[Router\n192.168.2.1]
+    router[Router\n192.168.1.1]
 
-    subgraph lan[LAN — 192.168.2.0/24]
-        green[green\n192.168.2.216]
-        hoss[hoss\n192.168.2.136]
+    subgraph lan[LAN — 192.168.1.0/24]
+        green[green\n192.168.1.187]
+        hoss[hoss\n192.168.1.184]
         walle[wall-e\nDHCP]
     end
 

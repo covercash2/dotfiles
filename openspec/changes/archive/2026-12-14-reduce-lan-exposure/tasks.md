@@ -19,7 +19,7 @@
 ## 4. Loopback and tailnet binds
 
 - [x] 4.1 set Ollama's `host` to `127.0.0.1` in `modules/hoss.nix` and verify with `ss -ltn` that 11434 is bound only to `127.0.0.1` and a Hermes request still succeeds
-- [ ] 4.2 set Postgres `listen_addresses` to loopback plus green's tailnet address and add the tailscaled ordering and restart policy used in `modules/dnsmasq.nix`; verify with `ss -ltn` and a scram login from hoss
+- [x] 4.2 set Postgres `listen_addresses` to loopback plus green's tailnet address and add the tailscaled ordering and restart policy used in `modules/dnsmasq.nix`; verify with `ss -ltn` and a scram login from hoss
 - [x] 4.3 reboot green and verify `systemctl is-active postgresql` reports `active` without intervention
 
 ## 5. Docs

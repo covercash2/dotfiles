@@ -47,7 +47,7 @@
       networkConfig = {
         Address = "45.55.44.173/19";
         Gateway = "45.55.32.1";
-        DNS = "8.8.8.8";
+        DNS = [ "8.8.8.8" "1.1.1.1" ];
         IPv6AcceptRA = true;
       };
       linkConfig.RequiredForOnline = "routable";
