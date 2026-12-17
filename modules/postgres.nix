@@ -6,6 +6,7 @@
       enable = true;
       enableTCPIP = true;
       dataDir = "/mnt/space/postgres";
+      extensions = pkgs: with pkgs; [ pgvector ];
       settings = {
         ssl = true;
         port = 5432; # default port echoed here for docs
