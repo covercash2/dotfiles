@@ -46,6 +46,7 @@ in
       jq
       openspec
       ripgrep
+      tailscale
 
       # Python dependencies
       python314Packages.google-auth

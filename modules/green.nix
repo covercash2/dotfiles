@@ -35,7 +35,11 @@
       rootCAKey = config.sops.secrets.ca_key.path;
     };
 
-    tailscale.permitCertUid = "caddy";
+    tailscale = {
+      permitCertUid = "caddy";
+      useRoutingFeatures = "server";
+      extraSetFlags = [ "--advertise-routes=192.168.1.165/32" ];
+    };
 
     green = {
       enable = true;
