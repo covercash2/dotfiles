@@ -32,11 +32,25 @@ see [topology.md](./topology.md) for how the pieces fit together.
   | green (`enp5s0`) | `bc:5f:f4:1a:a5:8f` | its current lease (`ip -br -4 addr` on green) |
 
 - **check:** the router's lease table shows both as reserved, not just leased.
-  the radio's address is hard-coded in `modules/zigbee_receiver.nix` and
-  `modules/thread.nix`.
+  the radio is addressed by its tailnet name (see below), so its reservation
+  is only a fallback.
 - **after a router reset:** the reservations are gone. re-add them from this
-  table, then confirm `ssh green 'curl -s http://192.168.1.165/ha_info'`
-  answers.
+  table, then confirm
+  `ssh green 'curl -s http://iot-radio.faun-truck.ts.net/ha_info'` answers.
+
+## iot radio on the tailnet
+
+- **configured in:** the radio's own web UI (Tailscale) and the Tailscale
+  admin console. `modules/zigbee_receiver.nix`, `modules/thread.nix` and
+  `nuenv/slzb.nu` use `iot-radio.faun-truck.ts.net`.
+- **expected:** the radio shows as `iot-radio` in `tailscale status` with key
+  expiry disabled (or tagged), so it doesn't drop off the tailnet and take
+  Zigbee and Thread down with it.
+- **check:** `tailscale ping iot-radio`, and
+  `curl -s http://iot-radio.faun-truck.ts.net/ha_info`.
+- **if it drops off:** `ssh green 'curl -s http://192.168.1.165/ha_info'`
+  tells you whether the radio is up on the LAN. to fall back, put the LAN
+  address back in the three files above.
 
 ## tailscale ACL
 

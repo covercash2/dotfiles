@@ -18,9 +18,8 @@
 { ... }:
 
 let
-  # reserved by MAC on the router (docs/network-runbook.md); the radio's own web
-  # UI showing this address doesn't guarantee it survives a lease renewal.
-  radioAddress = "192.168.1.165";
+  # the radio's tailnet name, so it survives a LAN renumbering
+  radioAddress = "iot-radio.faun-truck.ts.net";
   radioPort = 6638;
   # From the SLZB-MR1U web UI: Serial Speed reported for the Thread radio.
   baudrate = 460800;

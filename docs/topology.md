@@ -150,8 +150,8 @@ graph TD
     loki --> grafana
 ```
 
-node_exporter runs as a Podman container on each machine.
-see `oci-containers.containers.node_exporter` in each host's module.
+node_exporter runs as the native NixOS module on each machine, on the
+tailnet only. see [`modules/node-exporter.nix`](../modules/node-exporter.nix).
 
 logs are shipped by Vector ([`modules/log-shipper.nix`](../modules/log-shipper.nix)) to Loki on green.
 see [logging.md](./logging.md) for querying and retention.

@@ -106,9 +106,9 @@
 
         # SLZB-MR1U over the network. Port 7638 = CC2652P7 radio (Z-Stack,
         # same stack as the old Sonoff so the coordinator backup restores);
-        # port 6638 = the EFR32MG21 radio (ember). Static IP set on the device.
+        # port 6638 = the EFR32MG21 radio (ember). Reached by tailnet name.
         serial = {
-          port = "tcp://192.168.1.165:7638";
+          port = "tcp://iot-radio.faun-truck.ts.net:7638";
           adapter = "zstack";
           baudrate = 115200; # ignored over TCP; kept to match SLZB's generated config
           disable_led = false;
