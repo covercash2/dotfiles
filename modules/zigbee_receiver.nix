@@ -104,12 +104,12 @@
           host = "127.0.0.1";
         };
 
-        # SLZB-MR1U over the network. Port 7638 = CC2652P7 radio (Z-Stack,
-        # same stack as the old Sonoff so the coordinator backup restores);
-        # port 6638 = the EFR32MG21 radio (ember). Reached by tailnet name.
+        # SLZB-MR1U over the network. Port 6638 = EFR32MG21 radio (Zigbee,
+        # ember); port 7638 = CC2652P7 radio (Thread, see thread.nix).
+        # Reached by tailnet name.
         serial = {
-          port = "tcp://iot-radio.faun-truck.ts.net:7638";
-          adapter = "zstack";
+          port = "tcp://iot-radio.faun-truck.ts.net:6638";
+          adapter = "ember";
           baudrate = 115200; # ignored over TCP; kept to match SLZB's generated config
           disable_led = false;
         };
@@ -127,6 +127,12 @@
             "file"
           ];
           transmit_power = 20; # SLZB-MR1U max
+          # network carried over from the old Z-Stack coordinator, whose
+          # backup the Ember adapter can't read; key is in secret.yaml
+          channel = 11;
+          pan_id = 6754; # 0x1a62
+          ext_pan_id = [ 0 18 75 0 42 47 23 186 ]; # 00124b002a2f17ba
+          network_key = "!secret.yaml network_key";
         };
 
         availability = {

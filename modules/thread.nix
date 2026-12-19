@@ -20,7 +20,8 @@
 let
   # the radio's tailnet name, so it survives a LAN renumbering
   radioAddress = "iot-radio.faun-truck.ts.net";
-  radioPort = 6638;
+  # CC2652P7 (radio 2) runs the Thread firmware
+  radioPort = 7638;
   # From the SLZB-MR1U web UI: Serial Speed reported for the Thread radio.
   baudrate = 460800;
 in

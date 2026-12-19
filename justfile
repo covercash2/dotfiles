@@ -31,7 +31,7 @@ switch-green:
 
 # build the system configuration without switching
 build:
-  nixos-rebuild build --flake .#{{hostname}} --print-build-logs
+  nh os build .#{{hostname}} --print-build-logs
 
 # build and switch to the new system configuration
 switch: check build

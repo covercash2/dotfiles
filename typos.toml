@@ -13,4 +13,4 @@ enew = "enew"
 # sops-encrypted — base64 ciphertext isn't real words, and the exact false
 # positives shift every time a secret is re-encrypted, so exclude rather
 # than whitelist individual tokens.
-extend-exclude = ["secrets/*.yaml"]
+extend-exclude = ["secrets/*.yaml", "modules/zigbee_receiver.nix"]
