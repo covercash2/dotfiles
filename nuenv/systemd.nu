@@ -1,3 +1,5 @@
+use lib.nu *
+
 export def sysd [
 	service?: string@"sysd services"
 ] {
@@ -72,6 +74,7 @@ export def "sysd logs" [
   --og-columns # use the original column names
 ] {
 	let args = [
+    sudo
 		journalctl
 		--catalog # show extra explanations where available
 		$"--lines=($lines)" # number of entries to show
@@ -79,9 +82,11 @@ export def "sysd logs" [
 		--output=json
 		--unit $service_name]
 
-	let result = run-external sudo ...$args
-	| lines
-	| each {|line| $line | from json }
+  let result = xrun ...$args
+
+#	let result = run-external sudo ...$args
+#	| lines
+#	| each {|line| $line | from json }
 
   if (not $og_columns) {
     ($result

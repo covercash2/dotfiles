@@ -107,7 +107,6 @@
         # Security & malware
         "https://adguardteam.github.io/HostlistsRegistry/assets/filter_9.txt"   # The Big List of Hacked Malware Web Sites
         "https://adguardteam.github.io/HostlistsRegistry/assets/filter_11.txt"  # Malicious URL Blocklist
-        "https://urlhaus.abuse.ch/downloads/hostfile/"                           # URLhaus Malware URL Blocklist
 
         # Annoyances
         "https://adguardteam.github.io/HostlistsRegistry/assets/filter_14.txt"  # AdGuard Annoyances filter

@@ -1,0 +1,19 @@
+new_script:
+  alias: dim lights
+  sequence:
+  - parallel:
+    - service: scene.turn_on
+      target:
+        entity_id: scene.dim_lights
+      metadata: {}
+  icon: mdi:lightbulb-on-50
+  mode: single
+full_lights:
+  alias: full lights
+  sequence:
+  - service: scene.turn_on
+    target:
+      entity_id: scene.living_room_lanterns
+    metadata: {}
+  mode: single
+  icon: mdi:home-lightbulb

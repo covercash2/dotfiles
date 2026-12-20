@@ -1,0 +1,137 @@
+- id: '1717266202079'
+  alias: button panel
+  description: the Tuya button panel
+  trigger:
+  - platform: mqtt
+    topic: zigbee2mqtt/button panel/action
+    payload: 1_single
+    id: button 1
+  - platform: mqtt
+    topic: zigbee2mqtt/button panel/action
+    payload: 2_single
+    id: button 2
+  condition: []
+  action:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id:
+        - button 1
+      sequence:
+      - if:
+        - condition: numeric_state
+          entity_id: light.living_room_lanterns
+          attribute: brightness
+          above: 100
+        then:
+        - service: scene.turn_on
+          target:
+            entity_id: scene.dim_living_room
+          metadata: {}
+        else:
+        - service: scene.turn_on
+          target:
+            entity_id: scene.living_room_lanterns
+          metadata: {}
+    - conditions:
+      - condition: trigger
+        id:
+        - button 2
+      sequence:
+      - if:
+        - condition: state
+          entity_id: light.living_room_lanterns
+          state: 'off'
+        then:
+        - service: scene.turn_on
+          target:
+            entity_id: scene.living_room_lanterns
+          metadata: {}
+        else:
+        - service: scene.turn_on
+          target:
+            entity_id: scene.lights_off
+          metadata: {}
+  mode: single
+- id: '1723507832294'
+  alias: not home
+  description: din lights etc when i leave
+  triggers:
+  - entity_id:
+    - person.chris_overcash
+    from: home
+    to: not_home
+    trigger: state
+  conditions: []
+  actions:
+  - metadata: {}
+    target:
+      entity_id: scene.dim_lights
+    action: scene.turn_on
+    data:
+      transition: 20
+  mode: single
+- id: '1723510049242'
+  alias: getting home
+  description: ''
+  triggers:
+  - entity_id:
+    - person.chris_overcash
+    from: not_home
+    to: home
+    trigger: state
+  conditions: []
+  actions:
+  - metadata: {}
+    target:
+      entity_id: scene.living_room_lanterns
+    action: scene.turn_on
+    data:
+      transition: 30
+  mode: single
+- id: '1792212268169'
+  alias: go to sleep
+  description: ''
+  triggers:
+  - trigger: time
+    at: '22:00:00'
+    weekday:
+    - sun
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+    - sat
+  conditions: []
+  actions:
+  - action: scene.turn_on
+    metadata: {}
+    target:
+      entity_id: scene.dim_lights
+    data:
+      transition: 60
+  mode: single
+- id: '1792338706909'
+  alias: wake up
+  description: ''
+  triggers:
+  - trigger: time
+    at: 05:14:00
+    weekday:
+    - sun
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+    - sat
+  conditions: []
+  actions:
+  - action: scene.turn_on
+    metadata: {}
+    target:
+      entity_id: scene.living_room_lanterns
+    data:
+      transition: 60
+  mode: single

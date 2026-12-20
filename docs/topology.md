@@ -186,6 +186,8 @@ graph TD
 ```
 
 Matter/Thread onboarding — see [docs/matter-thread.md](./matter-thread.md).
+Zigbee network and rebuild — see [docs/zigbee.md](./zigbee.md).
+Home Assistant's config and custom integrations — see [docs/homeassistant.md](./homeassistant.md).
 
 Home Assistant runs unprivileged, with only `NET_RAW` added for DHCP discovery
 ([`modules/homeassistant.nix`](../modules/homeassistant.nix)). its radios live in

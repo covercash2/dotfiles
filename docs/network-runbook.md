@@ -43,9 +43,9 @@ see [topology.md](./topology.md) for how the pieces fit together.
 - **configured in:** the radio's own web UI (Tailscale) and the Tailscale
   admin console. `modules/zigbee_receiver.nix`, `modules/thread.nix` and
   `nuenv/slzb.nu` use `iot-radio.faun-truck.ts.net`.
-- **expected:** the radio shows as `iot-radio` in `tailscale status` with key
-  expiry disabled (or tagged), so it doesn't drop off the tailnet and take
-  Zigbee and Thread down with it.
+- **expected:** the radio shows as `iot-radio` in `tailscale status` with owner
+  `tagged-devices` (`tag:iot`). tagged devices don't expire, so it doesn't drop
+  off the tailnet and take Zigbee and Thread down with it.
 - **check:** `tailscale ping iot-radio`, and
   `curl -s http://iot-radio.faun-truck.ts.net/ha_info`.
 - **if it drops off:** `ssh green 'curl -s http://192.168.1.165/ha_info'`
@@ -65,20 +65,27 @@ see [topology.md](./topology.md) for how the pieces fit together.
   `tcp:30000` (the Foundry VTT vhost), and `udp:5354` (the AdGuard replica's
   forward to dnsmasq). rules only add access, so a new flow foundry needs must
   be added to that grant and to `tests`.
-- **undo:** remove the tag from foundry to give it full access again.
+- **iot radio:** carries `tag:iot` and has no grant of its own, so it reaches
+  nothing on the tailnet. green, hoss and your other devices still reach it
+  through the member grant. a flow the radio needs outbound must be added as a
+  grant for `tag:iot` and to `tests`.
+- **undo:** removing a tag is not an undo; a tagged device can't just go back
+  to being yours. to give foundry or the radio more access, add a grant for
+  its tag. to make a device yours again, sign it in again as a user.
 
 policy as saved in the console:
 
 ```jsonc
 {
-    // only you can put the foundry tag on a device
+    // only you can put these tags on a device
     "tagOwners": {
         "tag:foundry": ["autogroup:admin"],
+        "tag:iot":     ["autogroup:admin"],
     },
 
     "grants": [
         // every device you own reaches everything, as before. tagged devices
-        // (foundry, once tagged) are not covered by this rule
+        // (foundry, iot) are not covered by this rule
         {"src": ["autogroup:member"], "dst": ["*"], "ip": ["*"]},
 
         // foundry: green's web server, the foundry vtt app, and internal dns
@@ -120,6 +127,19 @@ policy as saved in the console:
             "accept": ["100.127.25.99:9100", "100.127.25.99:3000", "100.127.25.99:22"],
         },
         {"src": "100.74.58.55", "accept": ["100.127.25.99:22"]},
+        // the radio reaches nothing: postgres, ssh and web on green, ssh and ollama on hoss
+        {"src": "tag:iot", "deny": [
+            "100.64.163.18:5432",
+            "100.64.163.18:22",
+            "100.64.163.18:443",
+            "100.74.58.55:22",
+            "100.74.58.55:11434",
+        ]},
+        // green keeps reaching the radio: zigbee, thread, web ui
+        {
+            "src":    "100.64.163.18",
+            "accept": ["100.93.62.11:6638", "100.93.62.11:7638", "100.93.62.11:80"],
+        },
     ],
 }
 ```
