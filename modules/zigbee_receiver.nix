@@ -128,11 +128,11 @@
           ];
           transmit_power = 20; # SLZB-MR1U max
           # network carried over from the old Z-Stack coordinator, whose
-          # backup the Ember adapter can't read; key is in secret.yaml
+          # backup the Ember adapter can't read; key is a sops secret
           channel = 11;
           pan_id = 6754; # 0x1a62
           ext_pan_id = [ 0 18 75 0 42 47 23 186 ]; # 00124b002a2f17ba
-          network_key = "!secret.yaml network_key";
+          network_key = "!zigbee-network.yaml network_key";
         };
 
         availability = {
@@ -237,4 +237,11 @@
   # fails validation) is hardcoded to 0.0.0.0:8080 unless overridden here;
   # moved off 8080 so it can't collide with other services.
   systemd.services.zigbee2mqtt.environment.Z2M_ONBOARD_URL = "http://0.0.0.0:8081";
+
+  # Links the sops-rendered network key into dataDir for `!zigbee-network.yaml`.
+  # ExecStartPre rather than tmpfiles: tmpfiles aborts its batch on a link
+  # inside a non-root-owned dir.
+  systemd.services.zigbee2mqtt.serviceConfig.ExecStartPre = [
+    "+${pkgs.coreutils}/bin/ln -sf ${config.sops.templates."zigbee-network.yaml".path} ${config.services.zigbee2mqtt.dataDir}/zigbee-network.yaml"
+  ];
 }
