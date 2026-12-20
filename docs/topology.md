@@ -187,6 +187,13 @@ graph TD
 
 Matter/Thread onboarding — see [docs/matter-thread.md](./matter-thread.md).
 
+Home Assistant runs unprivileged, with only `NET_RAW` added for DHCP discovery
+([`modules/homeassistant.nix`](../modules/homeassistant.nix)). its radios live in
+the other containers, which is why it needs no devices. `otbr` keeps its own
+capability list in [`modules/thread.nix`](../modules/thread.nix). a new
+permission error in the Home Assistant log after a change is the signal to add
+one capability, not to restore `privileged`.
+
 ---
 
 ## DNS and TLS
