@@ -49,6 +49,39 @@ unspecific `500` error. to draft in the UI, build it there, copy the text from
 
 new files need `git add -N` before a flake build sees them.
 
+## lights
+
+the scenes are in [`homeassistant/scenes.yaml`](../homeassistant/scenes.yaml)
+and are written by hand: lights, state and brightness only. the automations in
+[`homeassistant/automations.yaml`](../homeassistant/automations.yaml):
+
+| automation | when | runs |
+|---|---|---|
+| `not home` | the person leaves | `shut it down`, 20 s |
+| `getting home` | the person arrives, sun below the horizon | `full lights`, 30 s |
+| `go to sleep` | 22:00 | `shut it down`, 60 s |
+| `wake up` | 05:14 | `full lights`, 60 s |
+
+the 22:00 and 05:14 times are carried over and have not been confirmed.
+
+a scene's entity id comes from its `name` the first time Home Assistant sees
+its `id`, and stays in `.storage` after that. so a scene that is renamed in
+the file keeps its old entity id. to get a new id from a new name, give the
+scene a new `id`, then remove the old entity in the UI.
+
+after changing a scene, check it from Developer tools, Actions, with
+`scene.turn_on`, and read the Home Assistant log for a missing entity. a scene
+that names a light that is `unavailable` when it is applied does nothing for
+that light.
+
+## sensor batteries
+
+`LowSensorBattery` in [`modules/alerting.nix`](../modules/alerting.nix) fires
+under 20% for 30 minutes and reaches ntfy. it names the sensors it covers,
+because the same metric includes phones and laptops. a new sensor needs adding
+to that list. a sensor whose battery has died goes `unavailable` and exports
+nothing, so this alert cannot see it.
+
 ## updating an integration
 
 change the `rev` in the module to the new tag and set `hash = lib.fakeHash`.

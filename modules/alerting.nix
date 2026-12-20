@@ -127,5 +127,20 @@
               description: >
                 5-minute load average has been more than 2× CPU count for
                 10 minutes (current: {{ printf "%.2f" $value }}× CPUs).
+
+          # ── Home sensors ───────────────────────────────────────────────
+          # the metric also covers phones and laptops, so sensors are named
+          - alert: LowSensorBattery
+            expr: >
+              hass_sensor_battery_percent{entity=~`sensor\.(motion_sensor|garage_motion_sensor_garage_motion_sensor)_battery_level|sensor\.(button_panel|server_room_1|bedroom_temp_0|office_temp_2)_battery`}
+              < 20
+            for: 30m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Low battery in {{ $labels.entity }}"
+              description: >
+                {{ $labels.entity }} has reported under 20% battery for
+                30 minutes (current: {{ printf "%.0f" $value }}%).
   ''];
 }
