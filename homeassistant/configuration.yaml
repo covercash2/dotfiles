@@ -10,6 +10,14 @@ automation: !include automations.yaml
 script: !include scripts.yaml
 scene: !include scenes.yaml
 
+light:
+  - platform: group
+    name: living room lanterns
+    entities:
+      - light.tree_light_left
+      - light.tree_light_center
+      - light.tree_light_right
+
 prometheus:
   namespace: hass
   requires_auth: false
