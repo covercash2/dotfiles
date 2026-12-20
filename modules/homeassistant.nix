@@ -13,16 +13,17 @@
       # user = "homeassistant";
       # login.username = "homeassistant";
       # podman.user = "homeassistant";
-      privileged = true;
 
       extraOptions = [
         "--network=host"
+        # raw socket for dhcp discovery
+        "--cap-add=NET_RAW"
       ];
 
       volumes = [
         "/mnt/space/homeassistant/config:/config"
         # "/etc/localtime:/etc/localtime:ro"
-        "/run/dbus:/rundbus:ro"
+        "/run/dbus:/run/dbus:ro"
       ];
     };
   };
