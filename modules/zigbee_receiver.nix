@@ -211,7 +211,7 @@
             friendly_name = "kitchen cabinet lights";
           };
           "0xf4b3b1fffee7b489" = {
-            friendly_name = "0xf4b3b1fffee7b489";
+            friendly_name = "button panel";
           };
         };
       };

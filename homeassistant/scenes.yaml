@@ -1,0 +1,641 @@
+- id: '1715541642023'
+  name: full lights
+  entities:
+    light.0xb0ce18140003dc0e:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 2710
+      hs_color:
+      - 28.373
+      - 65.405
+      rgb_color:
+      - 255
+      - 167
+      - 88
+      xy_color:
+      - 0.524
+      - 0.388
+      friendly_name: tree light left
+      supported_features: 40
+      state: 'on'
+    light.0xb0ce181400067f53:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 2710
+      hs_color:
+      - 28.373
+      - 65.405
+      rgb_color:
+      - 255
+      - 167
+      - 88
+      xy_color:
+      - 0.524
+      - 0.388
+      friendly_name: tree light center
+      supported_features: 40
+      state: 'on'
+    light.0xb0ce18140008a960:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 2710
+      hs_color:
+      - 28.373
+      - 65.405
+      rgb_color:
+      - 255
+      - 167
+      - 88
+      xy_color:
+      - 0.524
+      - 0.388
+      friendly_name: tree light right
+      supported_features: 40
+      state: 'on'
+    light.0xb0ce181400052ad2:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 221
+      color_temp_kelvin: 3048
+      hs_color:
+      - 27.748
+      - 55.607
+      rgb_color:
+      - 255
+      - 179
+      - 113
+      xy_color:
+      - 0.491
+      - 0.383
+      friendly_name: kitchen light
+      supported_features: 40
+      state: 'on'
+    light.0xb0ce18140018633a:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 3623
+      hs_color:
+      - 27.059
+      - 42.165
+      rgb_color:
+      - 255
+      - 196
+      - 147
+      xy_color:
+      - 0.445
+      - 0.372
+      friendly_name: bedroom lamp bulb
+      supported_features: 40
+      state: 'on'
+    light.0xb0ce18140018463f:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 3508
+      hs_color:
+      - 27.165
+      - 44.6
+      rgb_color:
+      - 255
+      - 193
+      - 141
+      xy_color:
+      - 0.453
+      - 0.374
+      friendly_name: office shelf lamp bulb
+      supported_features: 40
+      state: 'on'
+    light.0xb0ce181400184699:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 2732
+      hs_color:
+      - 28.327
+      - 64.71
+      rgb_color:
+      - 255
+      - 168
+      - 90
+      xy_color:
+      - 0.522
+      - 0.387
+      friendly_name: couch lamp
+      supported_features: 40
+      state: 'on'
+    light.garage_garage_light_east:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 7042
+      supported_color_modes:
+      - color_temp
+      - hs
+      - xy
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 2702
+      hs_color:
+      - 28.391
+      - 65.659
+      rgb_color:
+      - 255
+      - 167
+      - 88
+      xy_color:
+      - 0.524
+      - 0.388
+      friendly_name: garage light east
+      supported_features: 32
+      state: 'on'
+    light.garage_garage_light_west:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 7042
+      supported_color_modes:
+      - color_temp
+      - hs
+      - xy
+      color_mode: color_temp
+      brightness: 222
+      color_temp_kelvin: 2881
+      hs_color:
+      - 28.033
+      - 60.227
+      rgb_color:
+      - 255
+      - 173
+      - 101
+      xy_color:
+      - 0.507
+      - 0.385
+      friendly_name: garage light west
+      supported_features: 32
+      state: 'on'
+  icon: mdi:floor-lamp-dual
+  metadata: {}
+- id: '1717265005229'
+  name: dim lights
+  entities:
+    light.0xb0ce181400067f53:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      friendly_name: tree light center
+      supported_features: 40
+      state: unavailable
+    light.0xb0ce18140003dc0e:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      friendly_name: tree light left
+      supported_features: 40
+      state: unavailable
+    light.0xb0ce18140008a960:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      friendly_name: tree light right
+      supported_features: 40
+      state: unavailable
+    light.0xb0ce18140018633a:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      friendly_name: bedroom lamp bulb
+      supported_features: 40
+      state: unavailable
+    light.0xb0ce18140018463f:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 3508
+      hs_color:
+      - 27.165
+      - 44.6
+      rgb_color:
+      - 255
+      - 193
+      - 141
+      xy_color:
+      - 0.453
+      - 0.374
+      friendly_name: office shelf lamp bulb
+      supported_features: 40
+      state: 'on'
+    light.0xb0ce181400184699:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      friendly_name: couch lamp
+      supported_features: 40
+      state: unavailable
+    light.garage_garage_light_east:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 7042
+      supported_color_modes:
+      - color_temp
+      - hs
+      - xy
+      color_mode:
+      brightness:
+      color_temp_kelvin:
+      hs_color:
+      rgb_color:
+      xy_color:
+      friendly_name: garage light east
+      supported_features: 32
+      state: 'off'
+    light.garage_garage_light_west:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 7042
+      supported_color_modes:
+      - color_temp
+      - hs
+      - xy
+      color_mode:
+      brightness:
+      color_temp_kelvin:
+      hs_color:
+      rgb_color:
+      xy_color:
+      friendly_name: garage light west
+      supported_features: 32
+      state: 'off'
+  icon: mdi:lightbulb-night-outline
+  metadata: {}
+- id: '1717267647338'
+  name: lights off
+  entities:
+    light.0xb0ce181400067f53:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2710
+      hs_color:
+      - 28.373
+      - 65.405
+      rgb_color:
+      - 255
+      - 167
+      - 88
+      xy_color:
+      - 0.524
+      - 0.388
+      friendly_name: tree light center
+      supported_features: 40
+      state: 'on'
+    light.0xb0ce18140003dc0e:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2710
+      hs_color:
+      - 28.373
+      - 65.405
+      rgb_color:
+      - 255
+      - 167
+      - 88
+      xy_color:
+      - 0.524
+      - 0.388
+      friendly_name: tree light left
+      supported_features: 40
+      state: 'on'
+    light.0xb0ce18140008a960:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2710
+      hs_color:
+      - 28.373
+      - 65.405
+      rgb_color:
+      - 255
+      - 167
+      - 88
+      xy_color:
+      - 0.524
+      - 0.388
+      friendly_name: tree light right
+      supported_features: 40
+      state: 'on'
+    light.0xb0ce181400052ad2:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 3048
+      hs_color:
+      - 27.748
+      - 55.607
+      rgb_color:
+      - 255
+      - 179
+      - 113
+      xy_color:
+      - 0.491
+      - 0.383
+      friendly_name: kitchen light
+      supported_features: 40
+      state: 'on'
+    light.0xb0ce18140018633a:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 3623
+      hs_color:
+      - 27.059
+      - 42.165
+      rgb_color:
+      - 255
+      - 196
+      - 147
+      xy_color:
+      - 0.445
+      - 0.372
+      friendly_name: bedroom lamp bulb
+      supported_features: 40
+      state: 'on'
+    light.0xb0ce18140018463f:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 3508
+      hs_color:
+      - 27.165
+      - 44.6
+      rgb_color:
+      - 255
+      - 193
+      - 141
+      xy_color:
+      - 0.453
+      - 0.374
+      friendly_name: office shelf lamp bulb
+      supported_features: 40
+      state: 'on'
+    remote.imax:
+      friendly_name: IMAX
+      supported_features: 0
+      state: 'off'
+    media_player.imax:
+      source_list:
+      - TV
+      - HDMI
+      device_class: tv
+      friendly_name: IMAX
+      supported_features: 24509
+      state: 'off'
+    light.0xb0ce181400184699:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2732
+      hs_color:
+      - 28.327
+      - 64.71
+      rgb_color:
+      - 255
+      - 168
+      - 90
+      xy_color:
+      - 0.522
+      - 0.387
+      friendly_name: couch lamp
+      supported_features: 40
+      state: 'on'
+    light.garage_garage_light_east:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 7042
+      supported_color_modes:
+      - color_temp
+      - hs
+      - xy
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 2702
+      hs_color:
+      - 28.391
+      - 65.659
+      rgb_color:
+      - 255
+      - 167
+      - 88
+      xy_color:
+      - 0.524
+      - 0.388
+      friendly_name: garage light east
+      supported_features: 32
+      state: 'on'
+    light.garage_garage_light_west:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 7042
+      supported_color_modes:
+      - color_temp
+      - hs
+      - xy
+      color_mode: color_temp
+      brightness: 222
+      color_temp_kelvin: 2881
+      hs_color:
+      - 28.033
+      - 60.227
+      rgb_color:
+      - 255
+      - 173
+      - 101
+      xy_color:
+      - 0.507
+      - 0.385
+      friendly_name: garage light west
+      supported_features: 32
+      state: 'on'
+  icon: mdi:lightbulb-group-off-outline
+  metadata: {}
+- id: '1723510474750'
+  name: dim living room
+  entities:
+    light.0xb0ce181400067f53:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2710
+      hs_color:
+      - 28.373
+      - 65.405
+      rgb_color:
+      - 255
+      - 167
+      - 88
+      xy_color:
+      - 0.524
+      - 0.388
+      friendly_name: tree light center
+      supported_features: 40
+      state: 'on'
+    light.0xb0ce18140003dc0e:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2710
+      hs_color:
+      - 28.373
+      - 65.405
+      rgb_color:
+      - 255
+      - 167
+      - 88
+      xy_color:
+      - 0.524
+      - 0.388
+      friendly_name: tree light left
+      supported_features: 40
+      state: 'on'
+    light.0xb0ce18140008a960:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2710
+      hs_color:
+      - 28.373
+      - 65.405
+      rgb_color:
+      - 255
+      - 167
+      - 88
+      xy_color:
+      - 0.524
+      - 0.388
+      friendly_name: tree light right
+      supported_features: 40
+      state: 'on'
+    light.0xb0ce181400052ad2:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 3048
+      hs_color:
+      - 27.748
+      - 55.607
+      rgb_color:
+      - 255
+      - 179
+      - 113
+      xy_color:
+      - 0.491
+      - 0.383
+      friendly_name: kitchen light
+      supported_features: 40
+      state: 'on'
+    light.0xb0ce181400184699:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6493
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2732
+      hs_color:
+      - 28.327
+      - 64.71
+      rgb_color:
+      - 255
+      - 168
+      - 90
+      xy_color:
+      - 0.522
+      - 0.387
+      friendly_name: couch lamp
+      supported_features: 40
+      state: 'on'
+  icon: mdi:lightbulb-on-40
+  metadata: {}
