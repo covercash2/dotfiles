@@ -1,7 +1,7 @@
 - id: '1715541642023'
   name: full lights
   entities:
-    light.0xb0ce18140003dc0e:
+    light.tree_light_left:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -23,7 +23,7 @@
       friendly_name: tree light left
       supported_features: 40
       state: 'on'
-    light.0xb0ce181400067f53:
+    light.tree_light_center:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -45,7 +45,7 @@
       friendly_name: tree light center
       supported_features: 40
       state: 'on'
-    light.0xb0ce18140008a960:
+    light.tree_light_right:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -67,7 +67,7 @@
       friendly_name: tree light right
       supported_features: 40
       state: 'on'
-    light.0xb0ce181400052ad2:
+    light.kitchen_light:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -89,7 +89,7 @@
       friendly_name: kitchen light
       supported_features: 40
       state: 'on'
-    light.0xb0ce18140018633a:
+    light.bedroom_lamp:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -111,7 +111,7 @@
       friendly_name: bedroom lamp bulb
       supported_features: 40
       state: 'on'
-    light.0xb0ce18140018463f:
+    light.office_shelf_lamp:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -133,7 +133,7 @@
       friendly_name: office shelf lamp bulb
       supported_features: 40
       state: 'on'
-    light.0xb0ce181400184699:
+    light.couch_lamp:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -206,7 +206,7 @@
 - id: '1717265005229'
   name: dim lights
   entities:
-    light.0xb0ce181400067f53:
+    light.tree_light_center:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -215,7 +215,7 @@
       friendly_name: tree light center
       supported_features: 40
       state: unavailable
-    light.0xb0ce18140003dc0e:
+    light.tree_light_left:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -224,7 +224,7 @@
       friendly_name: tree light left
       supported_features: 40
       state: unavailable
-    light.0xb0ce18140008a960:
+    light.tree_light_right:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -233,7 +233,7 @@
       friendly_name: tree light right
       supported_features: 40
       state: unavailable
-    light.0xb0ce18140018633a:
+    light.bedroom_lamp:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -242,7 +242,7 @@
       friendly_name: bedroom lamp bulb
       supported_features: 40
       state: unavailable
-    light.0xb0ce18140018463f:
+    light.office_shelf_lamp:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -264,7 +264,7 @@
       friendly_name: office shelf lamp bulb
       supported_features: 40
       state: 'on'
-    light.0xb0ce181400184699:
+    light.couch_lamp:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -310,7 +310,7 @@
 - id: '1717267647338'
   name: lights off
   entities:
-    light.0xb0ce181400067f53:
+    light.tree_light_center:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -332,7 +332,7 @@
       friendly_name: tree light center
       supported_features: 40
       state: 'on'
-    light.0xb0ce18140003dc0e:
+    light.tree_light_left:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -354,7 +354,7 @@
       friendly_name: tree light left
       supported_features: 40
       state: 'on'
-    light.0xb0ce18140008a960:
+    light.tree_light_right:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -376,7 +376,7 @@
       friendly_name: tree light right
       supported_features: 40
       state: 'on'
-    light.0xb0ce181400052ad2:
+    light.kitchen_light:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -398,7 +398,7 @@
       friendly_name: kitchen light
       supported_features: 40
       state: 'on'
-    light.0xb0ce18140018633a:
+    light.bedroom_lamp:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -420,7 +420,7 @@
       friendly_name: bedroom lamp bulb
       supported_features: 40
       state: 'on'
-    light.0xb0ce18140018463f:
+    light.office_shelf_lamp:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -454,7 +454,7 @@
       friendly_name: IMAX
       supported_features: 24509
       state: 'off'
-    light.0xb0ce181400184699:
+    light.couch_lamp:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -527,7 +527,7 @@
 - id: '1723510474750'
   name: dim living room
   entities:
-    light.0xb0ce181400067f53:
+    light.tree_light_center:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -549,7 +549,7 @@
       friendly_name: tree light center
       supported_features: 40
       state: 'on'
-    light.0xb0ce18140003dc0e:
+    light.tree_light_left:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -571,7 +571,7 @@
       friendly_name: tree light left
       supported_features: 40
       state: 'on'
-    light.0xb0ce18140008a960:
+    light.tree_light_right:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -593,7 +593,7 @@
       friendly_name: tree light right
       supported_features: 40
       state: 'on'
-    light.0xb0ce181400052ad2:
+    light.kitchen_light:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
@@ -615,7 +615,7 @@
       friendly_name: kitchen light
       supported_features: 40
       state: 'on'
-    light.0xb0ce181400184699:
+    light.couch_lamp:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6493
       supported_color_modes:
