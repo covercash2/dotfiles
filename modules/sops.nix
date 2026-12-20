@@ -56,6 +56,18 @@
       mode = "0400";
     };
 
+    secrets.zigbee_network_key = {
+      sopsFile = ../secrets/green.yaml;
+    };
+
+    templates."zigbee-network.yaml" = {
+      content = ''
+        network_key: ${config.sops.placeholder.zigbee_network_key}
+      '';
+      owner = "zigbee2mqtt";
+      mode = "0400";
+    };
+
     templates."miniflux-credentials" = {
       content = ''
         ADMIN_USERNAME=chrash
