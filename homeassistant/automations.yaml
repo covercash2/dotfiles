@@ -31,7 +31,7 @@
         else:
         - service: scene.turn_on
           target:
-            entity_id: scene.living_room_lanterns
+            entity_id: scene.full_lights
           metadata: {}
     - conditions:
       - condition: trigger
@@ -45,17 +45,17 @@
         then:
         - service: scene.turn_on
           target:
-            entity_id: scene.living_room_lanterns
+            entity_id: scene.full_lights
           metadata: {}
         else:
         - service: scene.turn_on
           target:
-            entity_id: scene.lights_off
+            entity_id: scene.shut_it_down
           metadata: {}
   mode: single
 - id: '1723507832294'
   alias: not home
-  description: din lights etc when i leave
+  description: shut everything down when i leave
   triggers:
   - entity_id:
     - person.chris_overcash
@@ -66,7 +66,7 @@
   actions:
   - metadata: {}
     target:
-      entity_id: scene.dim_lights
+      entity_id: scene.shut_it_down
     action: scene.turn_on
     data:
       transition: 20
@@ -80,11 +80,14 @@
     from: not_home
     to: home
     trigger: state
-  conditions: []
+  conditions:
+  - condition: state
+    entity_id: sun.sun
+    state: below_horizon
   actions:
   - metadata: {}
     target:
-      entity_id: scene.living_room_lanterns
+      entity_id: scene.full_lights
     action: scene.turn_on
     data:
       transition: 30
@@ -108,7 +111,7 @@
   - action: scene.turn_on
     metadata: {}
     target:
-      entity_id: scene.dim_lights
+      entity_id: scene.shut_it_down
     data:
       transition: 60
   mode: single
@@ -131,7 +134,7 @@
   - action: scene.turn_on
     metadata: {}
     target:
-      entity_id: scene.living_room_lanterns
+      entity_id: scene.full_lights
     data:
       transition: 60
   mode: single
