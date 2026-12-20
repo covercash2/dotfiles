@@ -18,6 +18,19 @@ light:
       - light.tree_light_center
       - light.tree_light_right
 
+lovelace:
+  resource_mode: yaml
+  resources:
+    - url: /local/community/weather-radar-card/weather-radar-card.js?v=4.0.0
+      type: module
+  dashboards:
+    home-overview:
+      mode: yaml
+      filename: dashboards/home-overview.yaml
+      title: Home
+      icon: mdi:home
+      show_in_sidebar: true
+
 prometheus:
   namespace: hass
   requires_auth: false

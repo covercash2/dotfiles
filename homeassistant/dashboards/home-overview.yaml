@@ -1,0 +1,218 @@
+title: Home
+views:
+- path: default_view
+  cards:
+  - color: state
+    type: entities
+    entities:
+    - entity: light.living_room_lanterns
+    - entity: light.garage_garage_light_east
+    - entity: light.garage_garage_light_west
+    - entity: light.bedroom_lamp
+    - entity: light.office_shelf_lamp
+    - entity: light.kitchen_light
+    title: lights
+  - type: statistics-graph
+    entities:
+    - sensor.bedroom_temp_0_temperature
+    - sensor.server_room_1_temperature
+    - sensor.office_temp_2_temperature
+    - sensor.motion_sensor_air_temperature
+    days_to_show: 2
+    period: 5minute
+    chart_type: line
+    stat_types:
+    - mean
+    - min
+    - max
+    unit: °C
+  - show_current: true
+    show_forecast: true
+    type: weather-forecast
+    entity: weather.forecast_home
+    forecast_type: hourly
+    secondary_info_attribute: humidity
+  - type: entities
+    entities:
+    - person.chris_overcash
+  - type: custom:weather-radar-card
+    map_style: OSM
+    data_source: RainViewer-TWC
+    zoom_level: 6
+    show_marker: true
+    show_playback: true
+    show_zoom: true
+    square_map: false
+    show_recenter: true
+    extra_labels: true
+    show_range: true
+    show_scale: true
+    marker_latitude: 0
+    marker_longitude: 0
+    static_map: true
+    frame_count: 30
+    frame_delay: 500
+    restart_delay: 2000
+    past_minutes: 290
+    markers:
+    - latitude: 0
+      longitude: 0
+      entity: person.chris_overcash
+      icon: mdi:account
+  - show_name: true
+    show_icon: true
+    show_state: false
+    type: glance
+    entities:
+    - entity: binary_sensor.hoss
+    - entity: binary_sensor.dethphone
+    - entity: binary_sensor.eve
+    - entity: binary_sensor.foundry
+    state_color: true
+  - type: entities
+    entities:
+    - entity: sensor.motion_sensor_battery_level
+    - entity: sensor.motion_sensor_illuminance
+    - entity: binary_sensor.motion_sensor_motion_detection
+    - entity: binary_sensor.motion_sensor_window_door_is_open
+    - entity: sensor.motion_sensor_node_status
+    - entity: sensor.motion_sensor_air_temperature
+  - type: statistics-graph
+    entities:
+    - sensor.guitar_power_plug_power
+    - sensor.office_desk_power_plug_power
+    days_to_show: 2
+    period: 5minute
+    chart_type: line
+    stat_types:
+    - mean
+    - min
+    - max
+    hide_legend: false
+    logarithmic_scale: false
+  - type: statistics-graph
+    entities:
+    - sensor.bedroom_temp_0_humidity
+    - sensor.server_room_1_humidity
+    - sensor.office_temp_2_humidity
+    days_to_show: 2
+    period: 5minute
+    chart_type: line
+    stat_types:
+    - mean
+    - min
+    - max
+  - type: statistics-graph
+    entities:
+    - sensor.bedroom_temp_0_pressure
+    - sensor.server_room_1_pressure
+    - sensor.office_temp_2_pressure
+    days_to_show: 2
+    period: 5minute
+    chart_type: line
+    stat_types:
+    - mean
+    - min
+    - max
+  icon: mdi:home
+- icon: mdi:lightning-bolt-circle
+  cards:
+  - type: statistics-graph
+    entities:
+    - sensor.office_desk_power_plug_energy
+    - sensor.south_garage_wall_power_plug_energy
+    title: "weekly power usage "
+    days_to_show: 7
+    period: day
+    chart_type: bar
+    stat_types:
+    - sum
+    - change
+    logarithmic_scale: false
+  - chart_type: line
+    period: 5minute
+    type: statistics-graph
+    entities:
+    - sensor.south_garage_wall_power_plug_power
+    - sensor.office_desk_power_plug_power
+    stat_types:
+    - max
+    - min
+    - mean
+    hide_legend: false
+    logarithmic_scale: false
+    days_to_show: 0.2
+  - chart_type: line
+    period: 5minute
+    type: statistics-graph
+    entities:
+    - sensor.south_garage_wall_power_plug_power
+    - sensor.office_desk_power_plug_power
+    stat_types:
+    - max
+    - min
+    - mean
+    logarithmic_scale: false
+    days_to_show: 1
+- icon: mdi:wan
+  cards:
+  - show_name: true
+    show_icon: true
+    show_state: false
+    type: glance
+    entities:
+    - entity: binary_sensor.hoss
+    - entity: binary_sensor.dethphone
+    - entity: binary_sensor.eve
+    - entity: binary_sensor.foundry
+    state_color: true
+  - chart_type: line
+    period: 5minute
+    type: statistics-graph
+    entities:
+    - sensor.system_monitor_network_throughput_out_enp5s0
+    - sensor.system_monitor_network_throughput_in_enp5s0
+    - sensor.system_monitor_network_throughput_in_tailscale0
+    - sensor.system_monitor_network_throughput_out_tailscale0
+    stat_types:
+    - mean
+    - min
+    - max
+    days_to_show: 1
+    hide_legend: false
+  - show_name: true
+    show_icon: true
+    show_state: true
+    type: glance
+    entities:
+    - entity: sensor.adguard_home_dns_queries
+    - entity: sensor.adguard_home_dns_queries_blocked
+    - entity: sensor.adguard_home_dns_queries_blocked_ratio
+    - entity: sensor.adguard_home_average_processing_speed
+    state_color: false
+  - type: history-graph
+    entities:
+    - entity: sensor.adguard_home_average_processing_speed
+    hours_to_show: 72
+  - type: history-graph
+    entities:
+    - entity: sensor.adguard_home_dns_queries_blocked_ratio
+    hours_to_show: 72
+- icon: mdi:gauge
+  cards:
+  - chart_type: line
+    period: 5minute
+    type: statistics-graph
+    entities:
+    - sensor.system_monitor_processor_use
+    stat_types:
+    - mean
+    days_to_show: 1
+  - chart_type: line
+    period: 5minute
+    type: statistics-graph
+    entities:
+    - sensor.system_monitor_memory_usage
+    stat_types:
+    - mean
+    days_to_show: 1

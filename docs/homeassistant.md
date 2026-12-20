@@ -15,9 +15,30 @@ mounted the same way. the rules are in
 
 ## what is not
 
-`secrets.yaml`, `.storage` (dashboards, helpers, the entity registry,
-integration entries) and the recorder database stay in
+`secrets.yaml`, `.storage` (helpers, the entity registry, integration entries,
+and the UI-managed dashboards) and the recorder database stay in
 `/mnt/space/homeassistant/config` and are managed in the UI or by hand.
+
+## dashboards
+
+`home-overview` is a YAML dashboard in
+[`homeassistant/dashboards/`](../homeassistant/dashboards), registered in
+`configuration.yaml` under `lovelace:`. the UI-managed `Overview` and `Map`
+dashboards keep working next to it.
+
+- **editing:** change the file and deploy, then open the dashboard's three-dot
+  menu and choose Refresh. a browser reload does not always pick the change up.
+- **adding one:** add a file in `homeassistant/dashboards/` and an entry under
+  `lovelace.dashboards` in `configuration.yaml`. the key needs a hyphen.
+- **private cards stay out of the repo.** the repo is public. cards that show
+  balances, the vehicle, location or other personal data belong in a UI-managed
+  dashboard. leave coordinates out too: the radar card defaults to the home
+  location.
+- **custom cards:** `lovelace.resource_mode` is `yaml`, so a card added from the
+  UI's resource list is ignored. pin it in the module and list it under
+  `lovelace.resources`. the radar card is pinned from its release assets in
+  [`modules/homeassistant.nix`](../modules/homeassistant.nix). after changing a
+  resource, use Reload resources in the dashboard menu.
 
 ## changing an automation, scene or script
 
