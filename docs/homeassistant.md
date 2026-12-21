@@ -82,6 +82,20 @@ because the same metric includes phones and laptops. a new sensor needs adding
 to that list. a sensor whose battery has died goes `unavailable` and exports
 nothing, so this alert cannot see it.
 
+## unavailable devices
+
+`ZigbeeDeviceUnavailable` in [`modules/alerting.nix`](../modules/alerting.nix)
+fires when a home device has been `unavailable` for an hour, and
+`ZigbeeBridgeDown` when the bridge or the radio has been for five minutes. a
+down bridge silences the device alerts.
+
+the alert watches one entity per device, picked by name: the `_power` sensor
+for a light or plug, the battery sensor for the rest. a new device needs its
+entity adding to the list. a selector that matches nothing is silent, so after
+adding one, check that the count of `hass_entity_available` series matches the
+devices. a sleeping battery device is only noticed after the passive timeout
+in [`docs/zigbee.md`](./zigbee.md).
+
 ## updating an integration
 
 change the `rev` in the module to the new tag and set `hash = lib.fakeHash`.

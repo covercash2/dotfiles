@@ -40,6 +40,13 @@
         repeat_interval = "4h";
       };
 
+      # a down bridge takes every device with it
+      inhibit_rules = [{
+        source_matchers = [ ''alertname="ZigbeeBridgeDown"'' ];
+        target_matchers = [ ''alertname="ZigbeeDeviceUnavailable"'' ];
+        equal = [ "instance" ];
+      }];
+
       receivers = [{
         name = "ntfy";
         webhook_configs = [{
@@ -142,5 +149,32 @@
               description: >
                 {{ $labels.entity }} has reported under 20% battery for
                 30 minutes (current: {{ printf "%.0f" $value }}%).
+
+          # one entity per device, selected by name; see docs/homeassistant.md
+          - alert: ZigbeeDeviceUnavailable
+            expr: >
+              hass_entity_available{entity=~`sensor\.(tree_light_(left|center|right)|office_shelf_lamp|kitchen_light|bedroom_lamp|couch_lamp|guitar_power_plug|office_desk_power_plug)_power|sensor\.(button_panel|server_room_1|bedroom_temp_0|office_temp_2)_battery|sensor\.(motion_sensor|garage_motion_sensor_garage_motion_sensor)_battery_level`}
+              == 0
+            for: 1h
+            labels:
+              severity: warning
+            annotations:
+              summary: "{{ $labels.entity }} is unavailable"
+              description: >
+                {{ $labels.entity }} has been unavailable in Home Assistant
+                for an hour.
+
+          - alert: ZigbeeBridgeDown
+            expr: >
+              hass_entity_available{entity=~`sensor\.(zigbee2mqtt_bridge_version|slzb_mr1u_connection_mode)`}
+              == 0
+            for: 5m
+            labels:
+              severity: critical
+            annotations:
+              summary: "Zigbee bridge or radio unreachable"
+              description: >
+                {{ $labels.entity }} has been unavailable for 5 minutes, so
+                every Zigbee device is out with it.
   ''];
 }
