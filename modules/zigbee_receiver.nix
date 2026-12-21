@@ -137,13 +137,9 @@
 
         availability = {
           enabled = true;
-          active = {
-            timeout = 1; # minutes
-          };
-          passive = {
-            # TODO: increase this timeout
-            timeout = 1; # minutes
-          };
+          # minutes; battery devices only report when they wake
+          active.timeout = 10;
+          passive.timeout = 1500;
         };
 
         devices = {

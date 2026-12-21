@@ -58,3 +58,7 @@ device-specific.
   unchanged.
 - **power and energy sensors stay unavailable after a restart** until the
   device next reports.
+- **availability timeouts.** mains devices are pinged and marked offline after
+  10 minutes, battery devices after 25 hours, since they only report when they
+  wake. a 1 minute timeout marked a sensor that reports hourly offline for most
+  of every hour. the alerts are in [homeassistant.md](./homeassistant.md).
