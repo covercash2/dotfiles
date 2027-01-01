@@ -16,12 +16,16 @@ A minimalist, local-first long-term memory system for the Hermes Agent.
 ## Installation & Running
 
 1. **NixOS Configuration**:
-   Ensure your `configuration.nix` includes the `memory` module.
+   import [`modules/memory.nix`](../../modules/memory.nix) and set `services.memory-bridge.enable = true`. it needs a `memory_db_password` secret and a Postgres `memory` user and database with `CREATE EXTENSION vector`.
    
 2. **Service Startup**:
    Once configured, the service will be managed by NixOS.
 
 ## Development
+
+### Locking on NixOS
+
+`uv` downloads its own Python, which NixOS can't run. `just lock` from the repo root uses the Nix one.
 
 ### Running Tests
 ```bash
@@ -31,8 +35,8 @@ uv run pytest
 ### Running the API Locally
 ```bash
 export DATABASE_URL="postgresql://user:pass@localhost/db"
-export OLLAMA_URL="http://localhost:11434/v1"
-uv run uvicorn src.bridge:app --host 0.0.0.0 --port 8000
+export OLLAMA_URL="http://localhost:11434"
+uv run uvicorn src.bridge:app --host 127.0.0.1 --port 8765
 ```
 
 ### Using the CLI

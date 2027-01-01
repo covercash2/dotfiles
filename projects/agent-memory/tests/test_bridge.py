@@ -63,6 +63,7 @@ async def test_memory_bridge_logic():
             args = mock_cur.execute.call_args[0]
             assert "INSERT INTO agent_memories" in args[0]
             assert args[1][0] == content
+            assert args[1][1] == "[0.1,0.2,0.3]"
             assert args[1][2] == json.dumps(metadata)
             
             # Verify commit was called

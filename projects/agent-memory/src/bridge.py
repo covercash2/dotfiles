@@ -1,5 +1,6 @@
 import json
 import os
+from typing import Any
 
 import httpx
 import psycopg
@@ -10,16 +11,20 @@ from pydantic import BaseModel
 
 class MemoryEntry(BaseModel):
     content: str
-    metadata: dict[str, any] | None = None
+    metadata: dict[str, Any] | None = None
 
 class QueryRequest(BaseModel):
     query: str
     top_k: int = 5
 
 class QueryResponse(BaseModel):
-    results: list[dict[str, any]]
+    results: list[dict[str, Any]]
 
 # --- Service Implementation ---
+
+def vector_literal(embedding: list[float]) -> str:
+    """pgvector's text form; psycopg would send a list as double precision[]."""
+    return "[" + ",".join(str(x) for x in embedding) + "]"
 
 class MemoryBridge:
     def __init__(self, db_url: str, ollama_url: str, embedding_model: str):
@@ -44,7 +49,7 @@ class MemoryBridge:
             except (httpx.RequestError, KeyError) as e:
                 raise HTTPException(status_code=500, detail=f"Ollama communication error: {e!s}")
 
-    async def store(self, content: str, metadata: dict[str, any] | None = None):
+    async def store(self, content: str, metadata: dict[str, Any] | None = None):
         """Stores content and its embedding in Postgres."""
         embedding = await self.get_embedding(content)
         
@@ -54,8 +59,9 @@ class MemoryBridge:
                 # metadata is stored as JSONB
                 meta_json = json.dumps(metadata) if metadata else "{}"
                 await cur.execute(
-                    "INSERT INTO agent_memories (content, embedding, metadata) VALUES (%s, %s, %s)",
-                    (content, embedding, meta_json)
+                    "INSERT INTO agent_memories (content, embedding, metadata) "
+                    "VALUES (%s, %s::vector, %s::jsonb)",
+                    (content, vector_literal(embedding), meta_json)
                 )
                 await conn.commit()
         except psycopg.Error as e:
@@ -63,23 +69,23 @@ class MemoryBridge:
         except (ValueError, TypeError) as e:
             raise HTTPException(status_code=400, detail=f"Invalid data format: {e!s}")
 
-    async def query(self, query_text: str, top_k: int) -> list[dict[str, any]]:
+    async def query(self, query_text: str, top_k: int) -> list[dict[str, Any]]:
         """Retrieves similar memories via vector search."""
         query_embedding = await self.get_embedding(query_text)
         
         try:
             async with (await psycopg.AsyncConnection.connect(self.db_url)) as conn, \
                        conn.cursor() as cur:
-                # Using cosine similarity (1 - <vector, <vector>) or vector <=> operator
-                # In pgvector, <=> is cosine distance.
+                # <=> is pgvector's cosine distance
+                vector = vector_literal(query_embedding)
                 await cur.execute(
                     """
-                    SELECT content, metadata, 1 - (embedding <=> %s) as similarity
+                    SELECT content, metadata, 1 - (embedding <=> %s::vector) as similarity
                     FROM agent_memories
-                    ORDER BY embedding <=> %s
+                    ORDER BY embedding <=> %s::vector
                     LIMIT %s
                     """,
-                    (query_embedding, query_embedding, top_k)
+                    (vector, vector, top_k)
                 )
                 rows = await cur.fetchall()
                 
@@ -103,7 +109,7 @@ bridge: MemoryBridge | None = None
 async def startup_event():
     global bridge
     db_url = os.environ.get("DATABASE_URL")
-    ollama_url = os.environ.get("OLLAMA_URL", "http://localhost:11434/v1")
+    ollama_url = os.environ.get("OLLAMA_URL", "http://localhost:11434")
     embedding_model = os.environ.get("EMBEDDING_MODEL", "nomic-embed-text")
     
     if not db_url:
@@ -131,5 +137,8 @@ async def health_check():
 
 if __name__ == "__main__":
     import uvicorn
-    # In production, port/host will be controlled by the service runner
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(
+        app,
+        host=os.environ.get("HOST", "127.0.0.1"),
+        port=int(os.environ.get("PORT", "8765")),
+    )

@@ -1,16 +1,10 @@
-import asyncio
 import argparse
-import httpx
+import asyncio
 import json
-import sys
-from typing import Optional, Dict, Any
-
-# We need to ensure the current directory is in the path so we can import src
-import sys
 import os
-sys.path.append(os.getcwd())
+import sys
 
-from src.bridge import MemoryBridge
+import httpx
 
 async def main():
     parser = argparse.ArgumentParser(description="Hermes Memory Bridge CLI")
@@ -31,11 +25,7 @@ async def main():
 
     args = parser.parse_args()
 
-    # Environment variables (defaults to local dev settings)
-    db_url = os.environ.get("DATABASE_URL", "postgresql://user:pass@localhost/db")
-    ollama_url = os.environ.get("OLLAMA_URL", "http://localhost:11434/v1")
-    embedding_model = os.environ.get("EMBEDDING_MODEL", "nomic-embed-text")
-    api_url = os.environ.get("MEMORY_API_URL", "http://localhost:8000")
+    api_url = os.environ.get("MEMORY_API_URL", "http://localhost:8765")
 
     if args.command == "health":
         async with httpx.AsyncClient() as client:

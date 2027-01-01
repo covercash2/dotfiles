@@ -11,9 +11,13 @@ dependencies = [
     { name = "httpx" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pydantic" },
+    { name = "uvicorn" },
+]
+
+[package.dev-dependencies]
+dev = [
     { name = "pytest" },
     { name = "pytest-asyncio" },
-    { name = "uvicorn" },
 ]
 
 [package.metadata]
@@ -22,9 +26,13 @@ requires-dist = [
     { name = "httpx" },
     { name = "psycopg", extras = ["binary"] },
     { name = "pydantic" },
+    { name = "uvicorn" },
+]
+
+[package.metadata.requires-dev]
+dev = [
     { name = "pytest" },
     { name = "pytest-asyncio" },
-    { name = "uvicorn" },
 ]
 
 [[package]]

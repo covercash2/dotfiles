@@ -24,6 +24,7 @@ start here. the [README](../README.md) is the overview; explanations live in thi
 - [logging.md](./logging.md): journals to Loki, labels, queries, retention
 - [digital_ocean.md](./digital_ocean.md): the VPS
 - [services.md](./services.md): adding an HTTP service on green
+- [authentik.md](./authentik.md): the identity provider
 - [home-manager.md](./home-manager.md) and [rescue-disk.md](./rescue-disk.md)
 
 ## home automation
