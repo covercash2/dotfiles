@@ -25,7 +25,7 @@
 ## 5. Verify
 
 - [x] 5.1 `git add -N` any new file, then `nix eval` green's drvPath
-- [ ] 5.2 user: commit with `jj` and run `just switch-green`
-- [ ] 5.3 query Prometheus on green through `ssh green`: the three rules are loaded, `inactive` or `firing` as expected, and `count(hass_entity_available{entity=~"<selector>"})` equals the number of devices listed
-- [ ] 5.4 user: stop one mains device (unplug a lamp) or `sudo systemctl stop zigbee2mqtt` briefly, confirm the matching ntfy alert and that stopping the bridge sends only the critical one, then restore
+- [x] 5.2 user: commit with `jj` and run `just switch-green`
+- [x] 5.3 query Prometheus on green through `ssh green`: the three rules are loaded, `inactive` or `firing` as expected, and `count(hass_entity_available{entity=~"<selector>"})` equals the number of devices listed
+- [x] 5.4 user: stop one mains device (unplug a lamp) or `sudo systemctl stop zigbee2mqtt` briefly, confirm the matching ntfy alert and that stopping the bridge sends only the critical one, then restore
 - [ ] 5.5 user: watch for a battery sensor going `unavailable` between reports over a day, which would mean the timeout is still too short
