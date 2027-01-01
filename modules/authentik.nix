@@ -18,13 +18,17 @@
     environmentFile = config.sops.templates."authentik-env".path;
 
     # everything binds loopback; Caddy is the only way in (modules/green.nix)
-    settings.listen = {
-      http = [ "127.0.0.1:9000" ];
-      https = [ "127.0.0.1:9443" ];
-      metrics = [ "127.0.0.1:9300" ];
-      debug = "127.0.0.1:9900";
-      debug_py = "127.0.0.1:9901";
-      trusted_proxy_cidrs = [ "127.0.0.1/32" "::1/128" ];
+    settings = {
+      # required since 2026.x: the server refuses to start without it
+      web.base_url = "https://${config.services.green.routes.authentik.url}";
+      listen = {
+        http = [ "127.0.0.1:9000" ];
+        https = [ "127.0.0.1:9443" ];
+        metrics = [ "127.0.0.1:9300" ];
+        debug = "127.0.0.1:9900";
+        debug_py = "127.0.0.1:9901";
+        trusted_proxy_cidrs = [ "127.0.0.1/32" "::1/128" ];
+      };
     };
   };
 }

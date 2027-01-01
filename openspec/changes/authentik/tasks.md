@@ -16,8 +16,8 @@
 
 - [x] 3.1 rewrite `modules/authentik.nix` as a thin module: `services.authentik.enable = true`, `environmentFile` pointing at the rendered template, and `settings` pinning the server's http, https and metrics listeners to `127.0.0.1` and the trusted proxy ranges to `127.0.0.1/32` and `::1/128`
 - [x] 3.2 in the same module declare `authentik_secret_key` and `authentik_bootstrap_password` from `secrets/green.yaml`, and `sops.templates."authentik-env"` rendering `AUTHENTIK_SECRET_KEY` and `AUTHENTIK_BOOTSTRAP_PASSWORD` (and `AUTHENTIK_BOOTSTRAP_EMAIL`, if wanted) through `config.sops.placeholder`
-- [ ] 3.3 user: add the two secrets to `secrets/green.yaml` with the `secrets` helper, see `docs/secrets.md`. generate each value at random, and never paste one into this session
-- [ ] 3.4 user: run `just check_secrets` and confirm the file is still fully encrypted
+- [x] 3.3 user: add the two secrets to `secrets/green.yaml` with the `secrets` helper, see `docs/secrets.md`. generate each value at random, and never paste one into this session
+- [x] 3.4 user: run `just check_secrets` and confirm the file is still fully encrypted
 
 ## 4. Reach it
 
@@ -27,12 +27,12 @@
 
 ## 5. Build cost
 
-- [ ] 5.1 build green on hoss (`nixos-rebuild build --flake .#green`) and note how long the Authentik build takes
+- [x] 5.1 build green on hoss (`nixos-rebuild build --flake .#green`) and note how long the Authentik build takes
 - [ ] 5.2 user: decide whether `nix-community.cachix.org` is worth adding as a substituter. it is a nix setting on hoss and green and trusts a third party's cache, so call out that blast radius and add it only on a yes
 
 ## 6. Deploy
 
-- [ ] 6.1 user: commit with `jj` and run `just switch-green`. Postgres restarts, so expect a brief blip in the `green` service and Miniflux
+- [x] 6.1 user: commit with `jj` and run `just switch-green`. Postgres restarts, so expect a brief blip in the `green` service and Miniflux
 - [ ] 6.2 user: check the Authentik server and worker are active (`systemctl status`), and that Miniflux and the `green` service reconnected
 - [ ] 6.3 user: read the worker's log (`journalctl -u authentik-worker` or the unit the module names) and confirm the database migrations completed, including the `pg_trgm` and `pgcrypto` extensions
 
