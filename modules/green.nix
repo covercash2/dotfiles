@@ -90,6 +90,10 @@
           url = "miniflux.green.chrash.net";
           description = "Miniflux RSS reader";
         };
+        authentik = {
+          url = "authentik.green.chrash.net";
+          description = "Authentik identity provider";
+        };
         alertmanager = {
           url = "alertmanager.green.chrash.net";
           description = "Prometheus Alertmanager";
@@ -275,6 +279,14 @@
             tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
             import tailnet_only
             reverse_proxy localhost:8585
+          '';
+        };
+
+        ${config.services.green.routes.authentik.url} = {
+          extraConfig = ''
+            tls ${config.services.mkcert-shared.certPath} ${config.services.mkcert-shared.keyPath}
+            import tailnet_only
+            reverse_proxy 127.0.0.1:9000
           '';
         };
 

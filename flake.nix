@@ -35,12 +35,16 @@
     nixos-cli.url = "github:nix-community/nixos-cli";
     sops-nix.url = "github:Mic92/sops-nix";
     hermes-agent.url = "github:NousResearch/hermes-agent";
+
+    # the tag is the Authentik version. no nixpkgs follows: see docs/authentik.md
+    authentik-nix.url = "github:nix-community/authentik-nix/version/2026.11.1";
   };
 
   outputs =
     {
       nixpkgs,
       home-manager,
+      authentik-nix,
 
       disko,
       djinn,
@@ -108,7 +112,9 @@
           ./modules/nvidia.nix
           ./modules/desktop.nix
           # ./modules/apollo_router.nix
+          authentik-nix.nixosModules.default
           ./modules/green.nix
+          ./modules/authentik.nix
 
           ./modules/adguard.nix
           ./modules/adguardhome-sync.nix

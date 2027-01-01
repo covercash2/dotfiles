@@ -185,6 +185,10 @@ check_secrets:
 update_flake:
   nix flake update --flake .
 
+# re-lock projects/agent-memory with the Nix python (uv's downloaded ones can't run on NixOS)
+lock:
+  cd projects/agent-memory; nix shell nixpkgs#uv nixpkgs#python3 -c env UV_PYTHON_DOWNLOADS=never uv lock --python python3
+
 # update NixOS channels https://nixos.wiki/wiki/Nix_channels
 update_channels:
   sudo nix-channel --update
