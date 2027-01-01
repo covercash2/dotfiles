@@ -6,7 +6,7 @@
 a home device that stays unavailable SHALL raise an alert that reaches the same notification channel as the other host alerts, one alert per device, and a healthy device SHALL NOT raise one.
 
 #### Scenario: a device goes quiet
-- **WHEN** a Zigbee or Z-Wave home device has been unavailable in Home Assistant for one hour
+- **WHEN** a Zigbee home device has been unavailable in Home Assistant for one hour
 - **THEN** an alert fires naming the device
 
 #### Scenario: a sleeping sensor reports on its usual schedule

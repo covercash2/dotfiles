@@ -34,6 +34,6 @@ one thing makes the metric unusable today: zigbee2mqtt's availability timeouts a
 - `modules/zigbee_receiver.nix`: zigbee2mqtt restarts on deploy. devices keep their pairing and rejoin state; only the availability bookkeeping changes
 - `modules/alerting.nix`: Prometheus reloads its rules and Alertmanager restarts with the new inhibit rule
 - on the first deploy, every device that has not rejoined yet is `unavailable` and will alert after an hour. that is correct, and it is also a reason to deploy after the rejoin is finished (about 10 of 20 devices are still out)
-- the Z-Wave motion sensors (`motion_sensor`, `garage_motion_sensor`) are unavailable now too. they are not Zigbee, but they are home sensors that a dead battery silences, so they are included by name. the Z-Wave hub shows `0` as well, so that may be the actual cause
+- the Z-Wave motion sensors are out of scope and stay unwatched until they are reconnected, as a separate issue. they are not Zigbee, and they are unavailable now, so including them would alert on every deploy
 - out of scope: alerting on phones, laptops and the kiosk, the sleep and wake times, the Home Assistant UI, and `light.office_table_lamp` (malfunctioning, left out of Home Assistant on purpose)
 - the repo is public: the rule names only the home devices, never finance, vehicle or account entities
