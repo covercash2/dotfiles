@@ -30,6 +30,7 @@ availability in zigbee2mqtt is set in `modules/zigbee_receiver.nix`: `active.tim
 **Non-Goals:**
 - Zigbee link quality, routing or a mesh map (the z2m frontend has that)
 - phones, laptops and the kiosk
+- the Z-Wave motion sensors and hub (a separate issue)
 - repairing the device: the alert says which one
 
 ## Decisions
@@ -40,8 +41,7 @@ availability in zigbee2mqtt is set in `modules/zigbee_receiver.nix`: `active.tim
 
 **One representative entity per device, selected by name.** the metric has one series per entity, and a device has several (`_power`, `_energy`, `_voltage`), so selecting all would send five alerts for one dead plug. each device gets the one entity that goes `unavailable` with it:
 - lights and plugs: `sensor.<name>_power`
-- battery sensors: the battery or main reading (`button_panel_battery`, and the Aqara temperature entities)
-- Z-Wave motion sensors: `motion_sensor_battery_level` and `garage_motion_sensor_garage_motion_sensor_battery_level`, because they are the home sensors a dead battery silences
+- battery sensors: the entity that reports often. the Aqara sensors send battery and voltage rarely, so they use `_temperature`, and the button panel uses `_battery`
 
 a new device needs adding to the list, same as `LowSensorBattery`. alternative: select every `sensor.*` and exclude the personal devices, finance, the car and the kiosk. rejected, because it breaks silently the other way: a new noisy sensor pages you, and the exclusion list names the private entities in a public repo.
 
@@ -57,7 +57,6 @@ the Aqara and presence entity names are inferred from the friendly names (`serve
 
 - [the inferred entity names don't exist, so a device is never watched] → the first task reads them. a selector that matches no series is silent, so the task also asks Prometheus how many series the regex matches and compares it with the device count
 - [a battery device is only caught after about 26 hours] → accepted; it is the sleep interval, not the rule
-- [the Z-Wave sensors are unavailable now, so the alert fires on the first deploy] → correct; they are genuinely out. the hub also reads `0`, so the fix may be the hub
 - [`passive.timeout = 1500` hides a device that is flapping] → out of scope; the z2m frontend shows it
 - [raising the timeouts changes how fast Home Assistant marks a light unavailable, which the scenes depend on] → mains lights stay at 10 minutes, so a scene applied to a dead bulb is skipped for at most that long
 

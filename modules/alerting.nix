@@ -139,7 +139,7 @@
           # the metric also covers phones and laptops, so sensors are named
           - alert: LowSensorBattery
             expr: >
-              hass_sensor_battery_percent{entity=~`sensor\.(motion_sensor|garage_motion_sensor_garage_motion_sensor)_battery_level|sensor\.(button_panel|server_room_1|bedroom_temp_0|office_temp_2)_battery`}
+              hass_sensor_battery_percent{entity=~`sensor\.(motion_sensor|garage_motion_sensor_garage_motion_sensor)_battery_level|sensor\.(button_panel_battery|(server_room_1|bedroom_temp_0|office_temp_2)_temperature)`}
               < 20
             for: 30m
             labels:
@@ -153,7 +153,7 @@
           # one entity per device, selected by name; see docs/homeassistant.md
           - alert: ZigbeeDeviceUnavailable
             expr: >
-              hass_entity_available{entity=~`sensor\.(tree_light_(left|center|right)|office_shelf_lamp|kitchen_light|bedroom_lamp|couch_lamp|guitar_power_plug|office_desk_power_plug)_power|sensor\.(button_panel|server_room_1|bedroom_temp_0|office_temp_2)_battery|sensor\.(motion_sensor|garage_motion_sensor_garage_motion_sensor)_battery_level`}
+              hass_entity_available{entity=~`sensor\.(tree_light_(left|center|right)|office_shelf_lamp|kitchen_light|bedroom_lamp|couch_lamp|guitar_power_plug|office_desk_power_plug|south_garage_wall_power_plug)_power|sensor\.(button_panel_battery|(server_room_1|bedroom_temp_0|office_temp_2)_temperature)`}
               == 0
             for: 1h
             labels:

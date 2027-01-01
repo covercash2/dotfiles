@@ -2,7 +2,7 @@
 
 ## 1. Check the current state
 
-- [ ] 1.1 user: after the rejoin, in Developer tools, States, list one entity id per home device: the Aqara sensors (server room, bedroom temp, office temp), the button panel, the living room presence sensor, the power plugs, and confirm the light `_power` ids
+- [x] 1.1 user: after the rejoin, in Developer tools, States, list one entity id per home device: the Aqara sensors (server room, bedroom temp, office temp), the button panel, the living room presence sensor, the power plugs, and confirm the light `_power` ids
 - [x] 1.2 read `modules/alerting.nix` and `modules/zigbee_receiver.nix` as they stand, and note the `homelab` rule group and the Alertmanager `route` the new rules join
 
 ## 2. Availability timeouts

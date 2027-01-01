@@ -82,11 +82,7 @@ export def "sysd logs" [
 		--output=json
 		--unit $service_name]
 
-  let result = xrun ...$args
-
-#	let result = run-external sudo ...$args
-#	| lines
-#	| each {|line| $line | from json }
+  let result = xrun $args
 
   if (not $og_columns) {
     ($result

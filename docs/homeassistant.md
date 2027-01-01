@@ -90,7 +90,7 @@ fires when a home device has been `unavailable` for an hour, and
 down bridge silences the device alerts.
 
 the alert watches one entity per device, picked by name: the `_power` sensor
-for a light or plug, the battery sensor for the rest. a new device needs its
+for a light or plug, the temperature sensor for the Aqara sensors, the battery for the button panel. a new device needs its
 entity adding to the list. a selector that matches nothing is silent, so after
 adding one, check that the count of `hass_entity_available` series matches the
 devices. a sleeping battery device is only noticed after the passive timeout
